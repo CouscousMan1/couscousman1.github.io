@@ -1,0 +1,105 @@
+{
+  "title": "Tony Tony Chopper",
+  "slug": "tony-chopper",
+  "order": 60,
+  "file": "chopper_grand_format.obj",
+  "kind": "Fan art, sculpt et impression",
+  "categories": [
+    "sculpt-3d",
+    "figurines"
+  ],
+  "summary": "Chopper sculpté en entier puis imprimé en grand format, pièce par pièce.",
+  "intro": [
+    "Le défi était double : garder la lisibilité du personnage (chapeau, bois, sourire, petit gabarit) et préparer un modèle découpable pour l'imprimer en très grand.",
+    "La tête, le corps et le chapeau ont été imprimés séparément puis assemblés : la figurine finale dépasse largement la taille d'un objet de bureau."
+  ],
+  "credit": "Personnage de One Piece, créé par Eiichirō Oda.",
+  "software": [
+    "Nomad Sculpt"
+  ],
+  "skills": [
+    "Sculpt stylisé",
+    "Découpe pour l'impression",
+    "Impression 3D grand format",
+    "Assemblage"
+  ],
+  "cover": {
+    "image": "/works/tony-chopper/front.webp",
+    "alt": "Sculpt de Chopper de face, chapeau à croix, bras levé, langue tirée"
+  },
+  "coverStage": "dark",
+  "steps": [
+    {
+      "title": "Sculpt",
+      "text": "Le personnage entier, du chapeau aux sabots, sur socle."
+    },
+    {
+      "title": "Découpe",
+      "text": "Le modèle est séparé en pièces imprimables."
+    },
+    {
+      "title": "Impression",
+      "text": "Chaque pièce imprimée en grand format, en filament dégradé."
+    },
+    {
+      "title": "Assemblage",
+      "text": "Corps, tête, bras et chapeau réunis en une figurine géante."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Le sculpt sous tous les angles",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/tony-chopper/front.webp",
+          "alt": "Chopper de face"
+        },
+        {
+          "image": "/works/tony-chopper/three-quarter.webp",
+          "alt": "Chopper de trois quarts"
+        },
+        {
+          "image": "/works/tony-chopper/side.webp",
+          "alt": "Chopper de profil, bois et chapeau"
+        },
+        {
+          "image": "/works/tony-chopper/back.webp",
+          "alt": "Chopper vu de dos, chapeau cylindrique"
+        }
+      ]
+    },
+    {
+      "title": "De l'imprimante à la figurine",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/tony-chopper/print-head.webp",
+          "alt": "Tête de Chopper imprimée en filament dégradé, tenue en main"
+        },
+        {
+          "image": "/works/tony-chopper/print-face.webp",
+          "alt": "Visage imprimé de Chopper en gros plan"
+        },
+        {
+          "image": "/works/tony-chopper/print-parts.webp",
+          "alt": "Pièces imprimées posées avant assemblage"
+        },
+        {
+          "image": "/works/tony-chopper/assembly.webp",
+          "alt": "Assemblage du corps et du chapeau blanc"
+        },
+        {
+          "image": "/works/tony-chopper/assembly-2.webp",
+          "alt": "Chopper presque assemblé à côté du chapeau"
+        },
+        {
+          "image": "/works/tony-chopper/assembly-3.webp",
+          "alt": "Chopper assemblé debout, bras levé"
+        }
+      ]
+    }
+  ]
+}

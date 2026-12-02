@@ -1,0 +1,86 @@
+{
+  "title": "Identités visuelles",
+  "slug": "identites-visuelles",
+  "order": 220,
+  "file": "clients/",
+  "kind": "Logos, affiche, concours",
+  "categories": [
+    "branding"
+  ],
+  "summary": "Logos pour des associations, des indépendants et des entreprises, une affiche caritative et un concours.",
+  "intro": [
+    "Des commandes réelles avec leurs contraintes : logo de l'association des étudiants en podologie de Marseille, logo de sweat d'une promotion, propositions pour une entreprise de nettoyage, logotype et monogramme d'une société de soutien scolaire, logos d'une créatrice de bijoux et d'un infirmier, logos du Rotaract, affiche d'une soirée Rotaract au profit de personnes défavorisées, et une participation au concours de logo Bobbypills."
+  ],
+  "software": [],
+  "skills": [
+    "Logo",
+    "Typographie",
+    "Affiche",
+    "Déclinaisons"
+  ],
+  "cover": {
+    "image": "/works/identites-visuelles/klub47.webp",
+    "alt": "Affiche Soirée Klub 47 : femme au maquillage de calavera, texte jaune sur fond rouge"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Commandes",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/identites-visuelles/coequipied.webp",
+          "alt": "Logo Coequipied : squelette de pied, Université podologie Marseille",
+          "caption": "Association des étudiants en podologie, Marseille"
+        },
+        {
+          "image": "/works/identites-visuelles/danhier.webp",
+          "alt": "Logo de sweat Danhier 2023-2024, empreintes de pattes",
+          "caption": "Sweat de promotion, pédicurie-podologie"
+        },
+        {
+          "image": "/works/identites-visuelles/mservices.webp",
+          "alt": "Quatre propositions de logo Mservices, goutte d'eau bleue",
+          "caption": "Entreprise de nettoyage, quatre pistes"
+        },
+        {
+          "image": "/works/identites-visuelles/klub47.webp",
+          "alt": "Affiche Soirée Klub 47 du 25 septembre 2025",
+          "caption": "Soirée Rotaract, 2025"
+        },
+        {
+          "image": "/works/identites-visuelles/bobbypills.webp",
+          "alt": "Logo de concours : personnage blond tirant la langue dans un cercle bleu",
+          "caption": "Concours de logo Bobbypills"
+        },
+        {
+          "image": "/works/identites-visuelles/altc.webp",
+          "alt": "Logotype ALTC Études",
+          "caption": "Société de soutien scolaire"
+        },
+        {
+          "image": "/works/identites-visuelles/altc-logo.webp",
+          "alt": "Monogramme A dans un hexagone bleu nuit, quatre déclinaisons",
+          "caption": "ALTC Études, monogramme"
+        },
+        {
+          "image": "/works/identites-visuelles/bijou.webp",
+          "alt": "Logo : buste noir paré de bijoux, posé sur deux mains ouvertes",
+          "caption": "Bijoux, couture et crochet"
+        },
+        {
+          "image": "/works/identites-visuelles/ide.webp",
+          "alt": "Logo rond : portrait d'infirmier en blouse, caducées et lettres IDE",
+          "caption": "Infirmier diplômé d'État"
+        },
+        {
+          "image": "/works/identites-visuelles/rotaract.webp",
+          "alt": "Logos Rotaract Marignane Saint-Exupéry en rose",
+          "caption": "Rotaract Marignane Saint-Exupéry"
+        }
+      ]
+    }
+  ]
+}

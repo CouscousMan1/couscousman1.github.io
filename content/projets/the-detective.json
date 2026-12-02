@@ -1,0 +1,167 @@
+{
+  "title": "The Detective",
+  "slug": "the-detective",
+  "order": 20,
+  "file": "the_detective_vr.proj",
+  "kind": "Jeu VR en équipe, direction artistique",
+  "categories": [
+    "character-design",
+    "branding",
+    "bd-storyboard",
+    "animation"
+  ],
+  "summary": "New York, 1948 : un polar noir en réalité virtuelle, entre pop art et comics. Personnage, logo, charte graphique, storyboard et trailer animé.",
+  "intro": [
+    "Le joueur incarne un ancien agent français devenu détective privé, spécialisé dans les enquêtes que la police a préféré étouffer. Le projet mêle le polar des années 1940, le pop art et les comics : aplats bleu, rouge et jaune, trames en demi-teinte, contours épais.",
+    "Nous étions trois. Annaëlle portait l'histoire, les textes et la coordination ; Enzo la modélisation 3D, le rigging et l'animation. Ma part : storyboard, concept art, character design, logo et sculpt digital.",
+    "Le jeu est développé sous Unreal Engine. Mes dessins sont faits sur Procreate, la charte graphique sur Procreate et InDesign, et le sculpt du détective se fait sur Nomad Sculpt."
+  ],
+  "context": "Projet d'équipe : Annaëlle (histoire, textes, post-production, coordination), Enzo (modélisation 3D, rigging, animation, suivi de production), Jérémy (storyboard, concept art, character design, logo, sculpt digital).",
+  "software": [
+    "Procreate",
+    "InDesign",
+    "Nomad Sculpt",
+    "Unreal Engine"
+  ],
+  "skills": [
+    "Character design",
+    "Direction artistique",
+    "Logo et charte graphique",
+    "Storyboard",
+    "Animatique"
+  ],
+  "cover": {
+    "image": "/works/the-detective/au-revoir.webp",
+    "alt": "Le détective en trench rouge et bleu soulève son chapeau, bulle « Au revoir et à la prochaine ! »"
+  },
+  "coverStage": "paper",
+  "steps": [
+    {
+      "title": "Le détective",
+      "text": "Fedora, trench-coat, gants : un turnaround face, profil, dos, puis des expressions et des poses d'action."
+    },
+    {
+      "title": "L'identité",
+      "text": "Un D monumental coiffé du chapeau, la skyline dans le cercle jaune, des variantes et une zone de protection."
+    },
+    {
+      "title": "L'univers",
+      "text": "New York 1948 en aplats, trames de demi-teinte et accessoires d'enquête : revolver, téléphone, dossier confidentiel."
+    },
+    {
+      "title": "Le trailer",
+      "text": "Un storyboard de 24 plans, monté en animatique : du bar à la révélation du titre."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Le trailer",
+      "text": "Le storyboard monté en animatique. Une page de comics s'ouvre sur le bar, un dossier « confidentiel » change de mains, le détective part dans la ville, puis le titre tombe.",
+      "layout": "video",
+      "stage": "paper",
+      "video": {
+        "src": "/works/the-detective/trailer.mp4",
+        "poster": "/works/the-detective/trailer-poster.webp",
+        "label": "Trailer animé de The Detective, 47 secondes"
+      },
+      "shots": []
+    },
+    {
+      "title": "Le personnage",
+      "text": "Une silhouette lisible en ombre chinoise, pensée pour un jeu où les contre-jours comptent autant que les couleurs.",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/the-detective/turnaround.webp",
+          "alt": "Turnaround du détective : face, profil et dos, trench rouge et costume bleu"
+        },
+        {
+          "image": "/works/the-detective/poses.webp",
+          "alt": "Planche de poses : saxophone, revolver, accroupi, gros plan sur le visage"
+        },
+        {
+          "image": "/works/the-detective/saxo.webp",
+          "alt": "Le détective joue du saxophone, manteau au vent"
+        },
+        {
+          "image": "/works/the-detective/pose-jojo.webp",
+          "alt": "Le détective en costume violet dans une pose théâtrale",
+          "caption": "Pose inspirée de JoJo's Bizarre Adventure"
+        }
+      ]
+    },
+    {
+      "title": "Le logo",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/the-detective/logo.webp",
+          "alt": "Logo The Detective : un D crème sous le chapeau, visage dans l'ombre, skyline dans un cercle jaune"
+        },
+        {
+          "image": "/works/the-detective/jaquette.webp",
+          "alt": "Maquette de jaquette PS5 en noir et blanc : « une expérience narrative en réalité virtuelle »",
+          "caption": "Maquette de jaquette"
+        }
+      ]
+    },
+    {
+      "title": "Charte graphique",
+      "text": "Le document qui fixe les règles pour toute l'équipe : personnage, palette, logo et typographies, zone de protection, univers, textures et objets.",
+      "layout": "pages",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/the-detective/charte.webp",
+          "alt": "Couverture de la charte graphique : identité visuelle The Detective"
+        },
+        {
+          "image": "/works/the-detective/perso-principal.webp",
+          "alt": "Page personnage principal : expressions, turnaround et poses"
+        },
+        {
+          "image": "/works/the-detective/palette.webp",
+          "alt": "Page palette : bleu, rouge, jaune, noir et crème avec leurs rôles"
+        },
+        {
+          "image": "/works/the-detective/logo-typo.webp",
+          "alt": "Page logo et typographie : variantes, baseline et utilisations interdites"
+        },
+        {
+          "image": "/works/the-detective/zone-protection.webp",
+          "alt": "Page zone de protection du logo, marges en centimètres"
+        },
+        {
+          "image": "/works/the-detective/univers.webp",
+          "alt": "Page univers et ambiance : New York 1948 en aplats rouges et bleus"
+        },
+        {
+          "image": "/works/the-detective/textures.webp",
+          "alt": "Page textures et motifs : trames de demi-teinte et règles d'utilisation"
+        },
+        {
+          "image": "/works/the-detective/accessoires.webp",
+          "alt": "Page accessoires : chapeau, revolver, machine à écrire, téléphone, dossier, badge"
+        },
+        {
+          "image": "/works/the-detective/storyboard-couleur.webp",
+          "alt": "Page construction des plans : le storyboard en 24 cases"
+        }
+      ]
+    },
+    {
+      "title": "Storyboard",
+      "text": "Vingt-quatre plans, du plan très large sur une page de comics jusqu'au logo final, en passant par l'insert sur le dossier et le plan subjectif dans la rue.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/the-detective/storyboard.webp",
+          "alt": "Storyboard noir et blanc en 24 cases numérotées"
+        }
+      ]
+    }
+  ]
+}

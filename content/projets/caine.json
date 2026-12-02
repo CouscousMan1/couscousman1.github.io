@@ -1,0 +1,58 @@
+{
+  "title": "Caine",
+  "slug": "caine",
+  "order": 100,
+  "file": "caine_render.png",
+  "kind": "Fan art, sculpt et rendu",
+  "categories": [
+    "sculpt-3d",
+    "character-design"
+  ],
+  "summary": "Le maître de cérémonie en dentier géant, sculpté, coloré et mis en scène.",
+  "intro": [
+    "Un personnage tout en formes simples (dentier, yeux, haut-de-forme) où tout se joue sur la pose et le rythme des courbes.",
+    "Le sculpt est présenté en couleur puis intégré dans une scène éclairée par des flammes."
+  ],
+  "credit": "Personnage de The Amazing Digital Circus, créé par Gooseworx.",
+  "software": [],
+  "skills": [
+    "Sculpt stylisé",
+    "Pose",
+    "Couleur",
+    "Rendu"
+  ],
+  "cover": {
+    "image": "/works/caine/hero.webp",
+    "alt": "Caine, dentier géant à haut-de-forme, en pose dynamique avec sa canne"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Poses",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/caine/full.webp",
+          "alt": "Caine en pied, veste rouge, en pleine course"
+        },
+        {
+          "image": "/works/caine/pose.webp",
+          "alt": "Caine vu de face, canne à la main"
+        }
+      ]
+    },
+    {
+      "title": "En scène",
+      "layout": "wide",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/caine/scene.webp",
+          "alt": "Caine dans une scène sombre éclairée par des flammes"
+        }
+      ]
+    }
+  ]
+}

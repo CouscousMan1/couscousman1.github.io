@@ -1,0 +1,82 @@
+{
+  "title": "Planches anatomiques",
+  "slug": "anatomie",
+  "order": 200,
+  "file": "anatomie_podologie/",
+  "kind": "Illustration médicale",
+  "year": "2020 – 2023",
+  "categories": [
+    "illustration"
+  ],
+  "summary": "Os, ligaments, vaisseaux et orthèses du membre inférieur : des planches pédagogiques pour des étudiants en podologie.",
+  "intro": [
+    "De 2020 à 2023, j'ai dessiné des planches d'anatomie pour des élèves d'école de podologie, en m'adaptant à ce dont chacun avait besoin pour réviser.",
+    "Toutes suivent le même code couleur : muscles et tendons en rouge, ligaments en vert, os en noir, articulaire en bleu, localisation en ocre. Le même soin sert aux orthèses plantaires, construites repère par repère."
+  ],
+  "software": [],
+  "skills": [
+    "Dessin anatomique",
+    "Pédagogie visuelle",
+    "Code couleur",
+    "Mise en page"
+  ],
+  "cover": {
+    "image": "/works/anatomie/menisques.webp",
+    "alt": "Planche « Arthro du genou, les ménisques » : ligaments et ménisques en couleurs"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Membre inférieur",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/anatomie/aorte.webp",
+          "alt": "Planche : de l'aorte abdominale à l'artère fémorale commune"
+        },
+        {
+          "image": "/works/anatomie/tibia.webp",
+          "alt": "Planche : vue antérieure du tibia, insertions et repères palpables"
+        },
+        {
+          "image": "/works/anatomie/lcf.webp",
+          "alt": "Planche : ligament collatéral fibulaire et ses faisceaux"
+        },
+        {
+          "image": "/works/anatomie/coxofemorale.webp",
+          "alt": "Planche : arthrologie coxofémorale, ligaments et amplitudes"
+        },
+        {
+          "image": "/works/anatomie/coupe-jambe.webp",
+          "alt": "Planche : coupe transversale de la jambe, tibia et fibula"
+        },
+        {
+          "image": "/works/anatomie/calcaneus.webp",
+          "alt": "Planche : face plantaire du calcanéus, ligaments et aponévrose"
+        },
+        {
+          "image": "/works/anatomie/formes-pieds.webp",
+          "alt": "Planche : formes des pieds égyptien, grec et carré"
+        }
+      ]
+    },
+    {
+      "title": "Orthèses plantaires",
+      "text": "Éléments de décharge, hémi-coupole, barre rétro-capitale : chaque élément est placé à partir des repères osseux de l'empreinte.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/anatomie/semelle-a.webp",
+          "alt": "Planche d'orthèses : bande pronatrice, élément pronateur, anneau de Schwartz"
+        },
+        {
+          "image": "/works/anatomie/semelle-b.webp",
+          "alt": "Planche d'orthèses : hémi-coupole interne, appui et barre rétro-capitale"
+        }
+      ]
+    }
+  ]
+}

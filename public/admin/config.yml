@@ -1,0 +1,220 @@
+# Réglages de l'administration du portfolio (Sveltia CMS).
+# Chaque « Enregistrer » crée un commit sur GitHub, puis GitHub Pages republie le site (2 à 3 minutes).
+# Guide complet : docs/MISE-EN-LIGNE.md
+
+backend:
+  name: github
+  repo: CousCousMan/couscousman.github.io
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Ajout : {{collection}} « {{slug}} »"
+    update: "Modification : {{collection}} « {{slug}} »"
+    delete: "Suppression : {{collection}} « {{slug}} »"
+    uploadMedia: "Envoi du fichier « {{path}} »"
+    deleteMedia: "Suppression du fichier « {{path}} »"
+
+# Les images et vidéos envoyées depuis l'administration arrivent ici.
+# Au déploiement, les images sont converties en WebP (grand + petit format), sans recadrage.
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 52428800 # 50 Mo : au-delà, GitHub refuse ou le site ralentit
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ------------------------------------------------------------------ PROJETS
+  - name: projets
+    label: Projets
+    label_singular: Projet
+    description: >-
+      Les œuvres du portfolio, affichées dans l'ordre du champ « Ordre » (10, 20, 30…).
+      Pour mettre un projet en retrait sans le perdre, donnez-lui un ordre élevé (fin de liste) et retirez-le
+      de la sélection de l'accueil : la suppression est définitive.
+    folder: content/projets
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    summary: "{{order}} · {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - name: slug
+        label: Adresse de la page
+        widget: string
+        hint: "Minuscules, chiffres et tirets, ex. « mon-projet » donne /projets/mon-projet/. À ne plus changer une fois en ligne."
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Minuscules, chiffres et tirets seulement"]
+      - { name: order, label: Ordre, widget: number, value_type: int, default: 500, hint: "Plus petit = plus haut dans les listes." }
+      - { name: kind, label: Type de projet, widget: string, hint: "Ex. « Character design, sculpt et figurine »" }
+      - { name: year, label: Année, widget: string, required: false }
+      - name: categories
+        label: Catégories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Character design, value: character-design }
+          - { label: Sculpt 3D, value: sculpt-3d }
+          - { label: Figurines, value: figurines }
+          - { label: BD & storyboard, value: bd-storyboard }
+          - { label: Illustration, value: illustration }
+          - { label: Animation & 3D, value: animation }
+          - { label: Identité visuelle, value: branding }
+      - { name: file, label: Nom de fenêtre, widget: string, required: false, hint: "Nom affiché dans la barre de titre, ex. « ati.obj ». Vide : adresse + .proj" }
+      - { name: summary, label: Résumé court, widget: text, hint: "Une ou deux phrases, affichées sous la vignette." }
+      - name: intro
+        label: Présentation
+        label_singular: paragraphe
+        widget: list
+        field: { name: paragraphe, label: Paragraphe, widget: text }
+      - { name: context, label: Contexte, widget: text, required: false, hint: "Ex. projet d'école, commande, stage…" }
+      - { name: credit, label: Crédits, widget: text, required: false, hint: "Équipe et rôle de chacun pour un projet collectif." }
+      - { name: software, label: Logiciels, widget: list, hint: "Séparés par des virgules." }
+      - { name: skills, label: Compétences, widget: list, hint: "Séparées par des virgules." }
+      - name: cover
+        label: Image principale
+        widget: object
+        fields:
+          - &image { name: image, label: Image, widget: image, choose_url: false, hint: "JPG, PNG ou WebP. Elle n'est pas recadrée." }
+          - &alt { name: alt, label: Description de l'image, widget: string, hint: "Ce que montre l'image, pour les personnes malvoyantes et les moteurs de recherche." }
+          - &caption { name: caption, label: Légende, widget: string, required: false }
+      - name: coverStage
+        label: Fond de l'image principale
+        widget: select
+        default: paper
+        options:
+          - &paper { label: "Papier (clair, pour le 2D)", value: paper }
+          - &dark { label: "Viewport (sombre, pour la 3D)", value: dark }
+      - name: steps
+        label: Étapes du processus
+        label_singular: étape
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Titre, widget: string }
+          - { name: text, label: Texte, widget: text }
+      - name: sections
+        label: Sections de la galerie
+        label_singular: section
+        widget: list
+        summary: "{{fields.title}} ({{fields.layout}})"
+        fields:
+          - { name: title, label: Titre, widget: string }
+          - { name: text, label: Texte, widget: text, required: false }
+          - name: layout
+            label: Mise en page
+            widget: select
+            default: wide
+            options:
+              - { label: "Une image pleine largeur", value: wide }
+              - { label: "Deux images côte à côte", value: pair }
+              - { label: "Trois images côte à côte", value: trio }
+              - { label: "Planches de BD", value: pages }
+              - { label: "Vidéo", value: video }
+          - name: stage
+            label: Fond
+            widget: select
+            default: paper
+            options: [*paper, *dark]
+          - name: video
+            label: Vidéo (seulement pour la mise en page « Vidéo »)
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: src, label: Fichier vidéo, widget: file, choose_url: false, hint: "MP4 (H.264) en 1080p, moins de 50 Mo." }
+              - { name: poster, label: Image d'attente, widget: image, choose_url: false }
+              - { name: label, label: Description de la vidéo, widget: string }
+          - name: shots
+            label: Images
+            label_singular: image
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            fields: [*image, *alt, *caption]
+
+  # ------------------------------------------------------------------ PAGES
+  - name: pages
+    label: Pages et coordonnées
+    label_singular: Page
+    format: json
+    files:
+      - name: accueil
+        label: Accueil
+        file: content/accueil.json
+        fields:
+          - { name: tagline, label: Phrase d'accroche, widget: string }
+          - { name: intro, label: Présentation, widget: text }
+          - name: selection
+            label: Sélection (projets mis en avant)
+            widget: relation
+            collection: projets
+            value_field: slug
+            search_fields: [title]
+            display_fields: [title]
+            multiple: true
+            min: 1
+            hint: "Dans l'ordre d'affichage. Six projets donnent la meilleure mise en page."
+          - { name: teaserTitle, label: Titre du bloc « À propos », widget: string }
+          - { name: teaserText, label: Texte du bloc « À propos », widget: text }
+      - name: a-propos
+        label: À propos
+        file: content/a-propos.json
+        fields:
+          - { name: quote, label: Citation, widget: text }
+          - name: bio
+            label: Biographie
+            label_singular: paragraphe
+            widget: list
+            field: { name: paragraphe, label: Paragraphe, widget: text }
+          - name: experiences
+            label: Expériences
+            label_singular: expérience
+            widget: list
+            summary: "{{fields.when}} · {{fields.title}}"
+            fields:
+              - { name: when, label: Dates, widget: string }
+              - { name: title, label: Intitulé, widget: string }
+              - { name: text, label: Description, widget: text, required: false }
+              - { name: project, label: Projet lié, widget: relation, collection: projets, value_field: slug, search_fields: [title], display_fields: [title], required: false }
+          - name: formations
+            label: Formation
+            label_singular: formation
+            widget: list
+            summary: "{{fields.when}} · {{fields.title}}"
+            fields:
+              - { name: when, label: Dates, widget: string }
+              - { name: title, label: Intitulé, widget: string }
+              - { name: text, label: Description, widget: text, required: false }
+          - { name: skills, label: Compétences, widget: list, hint: "Séparées par des virgules." }
+          - { name: human, label: Savoir-être et langues, widget: text }
+          - name: software
+            label: Logiciels
+            label_singular: groupe
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Groupe, widget: string }
+              - { name: items, label: Logiciels, widget: list, hint: "Séparés par des virgules." }
+          - { name: offscreen, label: Hors écran, widget: text }
+      - name: site
+        label: Coordonnées
+        file: content/site.json
+        fields:
+          - { name: name, label: Nom, widget: string }
+          - { name: alias, label: Pseudonyme, widget: string }
+          - { name: role, label: Métier, widget: string }
+          - { name: studies, label: Formation (phrase courte), widget: string }
+          - { name: location, label: Lieu, widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: phone, label: Téléphone, widget: string, required: false }
+          - { name: instagram, label: Lien Instagram, widget: string }
+          - { name: linkedin, label: Lien LinkedIn, widget: string }

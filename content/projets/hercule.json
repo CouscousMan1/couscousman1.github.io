@@ -1,0 +1,78 @@
+{
+  "title": "Hercule",
+  "slug": "hercule",
+  "order": 80,
+  "file": "hercule_buste.stl",
+  "kind": "Buste de chien, sculpt et peinture",
+  "categories": [
+    "sculpt-3d",
+    "figurines"
+  ],
+  "summary": "Le portrait sculpté d'un chien, imprimé, apprêté puis peint à la main.",
+  "intro": [
+    "Un buste réaliste : masse du crâne, plis du cou, mèches du poitrail et oreilles tombantes, sur un socle à deux étages.",
+    "L'impression en filament multicolore a été apprêtée au mastic pour effacer les strates, puis peinte en noir et feu."
+  ],
+  "software": [],
+  "skills": [
+    "Sculpt réaliste",
+    "Anatomie animale",
+    "Impression 3D",
+    "Apprêt et peinture"
+  ],
+  "cover": {
+    "image": "/works/hercule/views.webp",
+    "alt": "Buste de chien sculpté, vues de face, trois quarts et profil"
+  },
+  "coverStage": "dark",
+  "steps": [
+    {
+      "title": "Sculpt",
+      "text": "Le buste et son socle, avec le détail du pelage."
+    },
+    {
+      "title": "Impression",
+      "text": "Impression multicolore avec supports, qui seront retirés."
+    },
+    {
+      "title": "Apprêt",
+      "text": "Mastic en aérosol pour lisser la surface."
+    },
+    {
+      "title": "Peinture",
+      "text": "Robe noir et feu, yeux et truffe peints à la main."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Le sculpt",
+      "layout": "wide",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/hercule/views.webp",
+          "alt": "Buste d'Hercule en trois vues"
+        }
+      ]
+    },
+    {
+      "title": "Fabrication",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/hercule/print.webp",
+          "alt": "Impression du buste avec ses supports, à côté d'un aérosol d'apprêt"
+        },
+        {
+          "image": "/works/hercule/process.webp",
+          "alt": "Étapes : impression multicolore, apprêt gris et supports"
+        },
+        {
+          "image": "/works/hercule/painted.webp",
+          "alt": "Buste peint en noir et feu, sous deux angles"
+        }
+      ]
+    }
+  ]
+}

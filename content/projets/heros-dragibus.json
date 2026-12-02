@@ -1,0 +1,98 @@
+{
+  "title": "L'école des héros Dragibus",
+  "slug": "heros-dragibus",
+  "order": 30,
+  "file": "bd_atmf_dragibus.cbz",
+  "kind": "BD participative, stage",
+  "year": "2026",
+  "categories": [
+    "bd-storyboard",
+    "character-design"
+  ],
+  "summary": "Une bande dessinée imaginée avec les enfants de l'ATMF Aix-en-Provence pendant mon stage de 2e année.",
+  "intro": [
+    "L'ATMF devient une école de héros : des Dragibus magiques donnent à chaque enfant un pouvoir selon leur couleur, avec des effets secondaires s'ils en abusent. Maya, trop jeune pour en manger, s'entraîne seule jusqu'à développer une force hors norme, et le conflit naît de là.",
+    "Les enfants ont proposé les personnages, les pouvoirs et des répliques ; j'ai assemblé leurs idées en un scénario cohérent, fait le découpage et dessiné les planches, en lien avec la directrice de l'accueil de loisirs. Le récit parle de respect, d'entraide et de maîtrise de soi."
+  ],
+  "context": "Stage en entreprise, ATMF Aix-en-Provence, du 24 mars au 26 juin 2026 (175 h pour la seconde convention). Quatre planches réalisées pendant le stage ; je poursuis la BD bénévolement.",
+  "software": [],
+  "skills": [
+    "Scénario",
+    "Découpage",
+    "Character design",
+    "Ateliers avec des enfants",
+    "Gestion de projet"
+  ],
+  "cover": {
+    "image": "/works/heros-dragibus/planche-1.webp",
+    "alt": "Planche 1 : les enfants découvrent un grand bol de Dragibus"
+  },
+  "coverStage": "paper",
+  "steps": [
+    {
+      "title": "Observer",
+      "text": "Découverte de la structure, des enfants et de ce qui les passionne : super-héros, mangas, aventure."
+    },
+    {
+      "title": "Imaginer ensemble",
+      "text": "Ateliers de brainstorming : personnages, couleurs de Dragibus, pouvoirs et leurs limites."
+    },
+    {
+      "title": "Écrire",
+      "text": "Scénario et dialogues adaptés à l'âge des lecteurs, relus avec l'équipe pédagogique."
+    },
+    {
+      "title": "Dessiner",
+      "text": "Croquis, découpage des cases, encrage : quatre planches finalisées."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Les quatre premières planches",
+      "layout": "pages",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/heros-dragibus/planche-1.webp",
+          "alt": "Planche 1 : un grand bol de Dragibus posé sur la table"
+        },
+        {
+          "image": "/works/heros-dragibus/planche-2.webp",
+          "alt": "Planche 2 de la BD Dragibus"
+        },
+        {
+          "image": "/works/heros-dragibus/planche-3.webp",
+          "alt": "Planche 3 de la BD Dragibus"
+        },
+        {
+          "image": "/works/heros-dragibus/planche-4.webp",
+          "alt": "Planche 4 de la BD Dragibus"
+        }
+      ]
+    },
+    {
+      "title": "Carnets de recherche",
+      "text": "Les idées des enfants notées à chaque séance, puis triées et surlignées : univers, fiches personnages (force, faiblesse, peur, objectif) et arcs du scénario.",
+      "layout": "pages",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/heros-dragibus/carnet-univers.webp",
+          "alt": "Page de carnet : environnement et personnages, notes surlignées"
+        },
+        {
+          "image": "/works/heros-dragibus/carnet-scenario.webp",
+          "alt": "Page de carnet : structure du scénario surlignée en couleurs"
+        },
+        {
+          "image": "/works/heros-dragibus/carnet-persos.webp",
+          "alt": "Page de carnet : fiches de personnages et pouvoirs des Dragibus"
+        },
+        {
+          "image": "/works/heros-dragibus/carnet-maya.webp",
+          "alt": "Page de carnet : arc de Maya et rôle des autres personnages"
+        }
+      ]
+    }
+  ]
+}

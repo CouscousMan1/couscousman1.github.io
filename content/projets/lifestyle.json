@@ -1,0 +1,58 @@
+{
+  "title": "Lifestyle, décor 3D",
+  "slug": "lifestyle",
+  "order": 50,
+  "file": "lifestyle_scene.mp4",
+  "kind": "Décor 3D animé",
+  "categories": [
+    "animation"
+  ],
+  "summary": "Un salon de nuit en 3D, parcouru en travellings lents : juke-box, platine vinyle, pochettes au mur, néons violets.",
+  "intro": [
+    "Une pièce pensée autour de la musique : juke-box allumé, platine qui tourne, magazines sur la table basse et pochettes d'albums encadrées. L'éclairage violet et magenta pose l'ambiance, la caméra glisse d'un détail à l'autre en vingt secondes.",
+    "Réalisé de A à Z sous Unreal Engine : décor, éclairage, caméra et rendu."
+  ],
+  "software": [
+    "Unreal Engine"
+  ],
+  "skills": [
+    "Modélisation 3D",
+    "Mise en scène",
+    "Éclairage",
+    "Mouvements de caméra"
+  ],
+  "cover": {
+    "image": "/works/lifestyle/poster.webp",
+    "alt": "Salon 3D éclairé en violet : juke-box lumineux, canapés et table basse"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "La vidéo",
+      "layout": "video",
+      "stage": "paper",
+      "video": {
+        "src": "/works/lifestyle/video.mp4",
+        "poster": "/works/lifestyle/poster.webp",
+        "label": "Visite du salon en 3D, 20 secondes"
+      },
+      "shots": []
+    },
+    {
+      "title": "Détails",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/lifestyle/juke-box.webp",
+          "alt": "Juke-box allumé, fauteuil et table basse avec gobelets"
+        },
+        {
+          "image": "/works/lifestyle/pochettes.webp",
+          "alt": "Pochettes d'albums encadrées au mur, platine vinyle au premier plan"
+        }
+      ]
+    }
+  ]
+}

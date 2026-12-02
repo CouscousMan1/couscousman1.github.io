@@ -1,0 +1,28 @@
+{
+  "title": "BMO",
+  "slug": "bmo",
+  "order": 160,
+  "file": "bmo_print.gcode",
+  "kind": "Fan art, impression et peinture",
+  "categories": [
+    "figurines"
+  ],
+  "summary": "BMO imprimé en pièces, boutons en couleur et écran peint à la main.",
+  "intro": [
+    "Le boîtier, les bras et les jambes sont imprimés séparément ; les boutons sont rapportés en couleur et le visage est peint sur l'écran."
+  ],
+  "credit": "Personnage d'Adventure Time, créé par Pendleton Ward.",
+  "software": [],
+  "skills": [
+    "Préparation d'impression",
+    "Assemblage",
+    "Peinture"
+  ],
+  "cover": {
+    "image": "/works/bmo/print-paint.webp",
+    "alt": "Plateau d'impression de BMO et figurine finie peinte, assise"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": []
+}

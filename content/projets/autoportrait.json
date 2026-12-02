@@ -1,0 +1,43 @@
+{
+  "title": "Autoportrait",
+  "slug": "autoportrait",
+  "order": 120,
+  "file": "its_me.obj",
+  "kind": "Sculpt réaliste texturé",
+  "categories": [
+    "sculpt-3d"
+  ],
+  "summary": "Ma propre tête, sculptée et texturée : cheveux bouclés, barbe, lunettes rondes.",
+  "intro": [
+    "S'attaquer à son propre visage oblige à une honnêteté totale sur la ressemblance. Le sculpt est texturé et présenté de face et de trois quarts."
+  ],
+  "software": [],
+  "skills": [
+    "Sculpt réaliste",
+    "Ressemblance",
+    "Texturing"
+  ],
+  "cover": {
+    "image": "/works/autoportrait/front.webp",
+    "alt": "Tête sculptée et texturée de Jérémy, lunettes rondes noires, de face"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Deux angles",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/autoportrait/front.webp",
+          "alt": "Autoportrait 3D de face"
+        },
+        {
+          "image": "/works/autoportrait/three-quarter.webp",
+          "alt": "Autoportrait 3D de trois quarts"
+        }
+      ]
+    }
+  ]
+}

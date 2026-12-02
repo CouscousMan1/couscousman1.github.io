@@ -1,0 +1,56 @@
+{
+  "title": "Buste d'Eminem",
+  "slug": "buste-eminem",
+  "order": 90,
+  "file": "buste_eminem.stl",
+  "kind": "Portrait, sculpt et peinture",
+  "categories": [
+    "sculpt-3d",
+    "figurines"
+  ],
+  "summary": "Un buste de ressemblance, du sculpt numérique à l'objet peint.",
+  "intro": [
+    "L'enjeu d'un portrait de personnalité : la ressemblance doit tenir sous tous les angles. Bonnet côtelé, t-shirt et chaîne à croix complètent le visage.",
+    "Le buste a été imprimé en blanc puis peint : bonnet, carnation, vêtements et chaîne argentée."
+  ],
+  "software": [],
+  "skills": [
+    "Sculpt de ressemblance",
+    "Impression 3D",
+    "Peinture"
+  ],
+  "cover": {
+    "image": "/works/buste-eminem/views.webp",
+    "alt": "Buste d'Eminem sculpté, trois vues"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Le sculpt",
+      "layout": "wide",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/buste-eminem/views.webp",
+          "alt": "Buste en trois vues : trois quarts, face, profil"
+        }
+      ]
+    },
+    {
+      "title": "Impression et peinture",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/buste-eminem/print.webp",
+          "alt": "Buste imprimé en blanc dans l'imprimante"
+        },
+        {
+          "image": "/works/buste-eminem/painted.webp",
+          "alt": "Impression brute puis buste peint, bonnet bleu nuit et chaîne argentée"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Ati, le chien robot",
+  "slug": "ati",
+  "order": 10,
+  "file": "ati_le_chien_robot.proj",
+  "kind": "Univers original",
+  "categories": [
+    "character-design",
+    "bd-storyboard",
+    "sculpt-3d",
+    "branding"
+  ],
+  "summary": "Mon personnage le plus abouti : un akita à moitié robot, décliné en BD, en figurine 3D et en marque de vêtements.",
+  "intro": [
+    "Ati est un chien de race akita dont l'arrière-train est mécanique. Pelage bicolore noir et roux, casque audio violet autour du cou : sa silhouette doit se reconnaître en un coup d'œil, qu'il soit dessiné, sculpté ou brodé sur un sweat.",
+    "Autour de lui, j'ai construit un univers inspiré du Japon : une couverture de BD « Ati Habara et ses alentours », des planches qui revisitent l'histoire d'Hachikō, et des pages « bug système » où le personnage se glitche et se déchire hors de la case."
+  ],
+  "software": [
+    "Procreate",
+    "Nomad Sculpt"
+  ],
+  "skills": [
+    "Character design",
+    "Création d'univers",
+    "Narration BD",
+    "Sculpt 3D",
+    "Identité visuelle"
+  ],
+  "cover": {
+    "image": "/works/ati/walk.webp",
+    "alt": "Ati, akita au pelage noir et roux avec une patte arrière robotique, marchant de profil"
+  },
+  "coverStage": "paper",
+  "steps": [
+    {
+      "title": "Le personnage",
+      "text": "Silhouette, couleurs et partie robotique fixées sur une fiche de profil, puis un emblème de face avec le casque."
+    },
+    {
+      "title": "L'univers",
+      "text": "Une couverture façon affiche de Tokyo et des planches qui mêlent l'histoire d'Hachikō et les « bugs » d'Ati."
+    },
+    {
+      "title": "Le volume",
+      "text": "Ati sculpté en figurine debout, bras croisés, et des études de masque en deux palettes."
+    },
+    {
+      "title": "La marque",
+      "text": "Un logo tête-mécanique + lettrage, appliqué sur une collection de sweats."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Fiche personnage",
+      "text": "Après le profil, l'emblème de face fixe le masque blanc, la séparation des couleurs et le casque. Il ferme aussi la BD, en dernière page.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/ati/emblem.webp",
+          "alt": "Emblème d'Ati de face : masque blanc, visage mi-noir mi-orange, casque violet"
+        },
+        {
+          "image": "/works/ati/bd-last.webp",
+          "alt": "Dernière page de la BD : l'emblème d'Ati devant une rue de Tokyo"
+        }
+      ]
+    },
+    {
+      "title": "Figurine 3D",
+      "text": "Ati passe en bipède pour la figurine : posture fermée, bras croisés, casque autour du cou et queue enroulée.",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/ati/figure-front.webp",
+          "alt": "Sculpt 3D d'Ati debout, bras croisés, vue de face"
+        },
+        {
+          "image": "/works/ati/figure-side.webp",
+          "alt": "Sculpt 3D d'Ati debout, vue de profil"
+        }
+      ]
+    },
+    {
+      "title": "Études de volume",
+      "layout": "trio",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/ati/render-trio.webp",
+          "alt": "Trois rendus d'Ati en quadrupède devant un torii"
+        },
+        {
+          "image": "/works/ati/helmet-a.webp",
+          "alt": "Études de masque d'Ati sous plusieurs angles"
+        },
+        {
+          "image": "/works/ati/helmet-b.webp",
+          "alt": "Deux variantes colorées du masque d'Ati, numérotées 1 et 2"
+        }
+      ]
+    },
+    {
+      "title": "La BD",
+      "text": "Couverture, planches d'introduction autour de la statue d'Hachikō, et deux pages « bug système » où le dessin se glitche. Les bulles vides sont en cours d'écriture.",
+      "layout": "pages",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/ati/cover-bd.webp",
+          "alt": "Couverture « Ati Habara et ses alentours » : Ati debout devant des enseignes japonaises"
+        },
+        {
+          "image": "/works/ati/bd-1.webp",
+          "alt": "Planche : Tokyo, la statue d'Hachikō et Ati qui la découvre"
+        },
+        {
+          "image": "/works/ati/bd-3.webp",
+          "alt": "Planche : récit de la naissance d'Hachikō dans la préfecture d'Akita"
+        },
+        {
+          "image": "/works/ati/bd-bug.webp",
+          "alt": "Page glitch : le visage d'Ati déformé, inscription GLITCH"
+        },
+        {
+          "image": "/works/ati/bd-bug-2.webp",
+          "alt": "Page : Ati sort d'une déchirure et s'excuse d'un bug système"
+        }
+      ]
+    },
+    {
+      "title": "Illustrations",
+      "text": "Ati hors des cases : en héros sûr de lui, puis poursuivi par une foule de monstres.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/ati/fier.webp",
+          "alt": "Ati sourit et se désigne du pouce, étoiles orange autour de lui"
+        },
+        {
+          "image": "/works/ati/monstres.webp",
+          "alt": "Ati affolé fuit une foule de monstres colorés aux grands yeux"
+        }
+      ]
+    },
+    {
+      "title": "La marque",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/ati/brand-logo.webp",
+          "alt": "Logo Ati : tête de chien mécanique et lettrage orange"
+        },
+        {
+          "image": "/works/ati/brand-hoodies.webp",
+          "alt": "Maquettes de sweats roses avec le logo Ati et un grand visage d'Ati au dos"
+        }
+      ]
+    }
+  ]
+}

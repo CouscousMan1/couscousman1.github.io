@@ -1,0 +1,121 @@
+{
+  "quote": "Je m'inspire de tout. Chaque idée, même étrange, peut devenir le point de départ d'un univers qui surprend et raconte une histoire.",
+  "bio": [
+    "Je m'appelle Jérémy Haddad, je suis en formation animation 2D/3D et jeu vidéo. Sous le nom CouscousArt, je crée des univers où l'humour, l'étrange et la technologie se rencontrent, et je détourne les codes pour donner à chaque création sa propre personnalité.",
+    "Mon terrain de jeu va du dessin au volume : je conçois des personnages, je les sculpte, puis je les fabrique en impression 3D et je les peins à la main. Ati, mon chien robot, en est l'exemple le plus complet.",
+    "Aujourd'hui, je souhaite rejoindre un studio d'animation, de jeu vidéo ou de création 3D, et continuer à mêler narration, dessin et volume."
+  ],
+  "experiences": [
+    {
+      "when": "2026",
+      "title": "Stage, ATMF Aix-en-Provence",
+      "text": "Création d'une bande dessinée participative avec les enfants de l'accueil de loisirs : univers, personnages, scénario et quatre planches. Je poursuis la BD bénévolement.",
+      "project": "heros-dragibus"
+    },
+    {
+      "when": "2022 – aujourd'hui",
+      "title": "Freelance, concepteur et animateur 2D/3D",
+      "text": "Storytelling et illustration, création d'univers et de marques, sculpt digital et modélisation, animation et graphisme.",
+      "project": "identites-visuelles"
+    },
+    {
+      "when": "2020 – 2023",
+      "title": "Freelance et intervenant, illustrateur médical",
+      "text": "Création de supports pédagogiques illustrés.",
+      "project": "anatomie"
+    }
+  ],
+  "formations": [
+    {
+      "when": "Depuis 2024",
+      "title": "Formation animation 2D/3D & jeu vidéo",
+      "text": "En cours."
+    },
+    {
+      "when": "2023",
+      "title": "École de pédicurie-podologie",
+      "text": "Faculté des sciences médicales et paramédicales. D'où mes premiers clients en identité visuelle."
+    },
+    {
+      "when": "2023 – 2025",
+      "title": "Anglais",
+      "text": "Wall Street English. Formation anglais courant en 2020."
+    },
+    {
+      "when": "2020",
+      "title": "Baccalauréat",
+      "text": ""
+    },
+    {
+      "when": "2019",
+      "title": "Diplôme de secourisme",
+      "text": ""
+    },
+    {
+      "when": "2017",
+      "title": "Formation Genimage et Epitech",
+      "text": ""
+    }
+  ],
+  "skills": [
+    "Character design",
+    "Concept art",
+    "Création d'univers",
+    "Sculpt 3D",
+    "Modélisation 3D",
+    "Texturing",
+    "Rendu 3D",
+    "Animation",
+    "Storyboard et BD",
+    "Game art",
+    "Direction artistique",
+    "Figurines : impression 3D et peinture",
+    "Identité visuelle"
+  ],
+  "human": "Côté humain : communication, rigueur, organisation, travail en équipe et pédagogie, renforcés pendant mon stage auprès des enfants de l'ATMF. Langues : français, anglais intermédiaire, japonais débutant.",
+  "software": [
+    {
+      "group": "Sculpt 3D",
+      "items": [
+        "ZBrush",
+        "Nomad Sculpt"
+      ]
+    },
+    {
+      "group": "Modélisation",
+      "items": [
+        "Maya",
+        "Blender"
+      ]
+    },
+    {
+      "group": "Texturing",
+      "items": [
+        "Substance 3D Painter"
+      ]
+    },
+    {
+      "group": "2D et animation",
+      "items": [
+        "Procreate",
+        "Procreate Dreams",
+        "Photoshop",
+        "After Effects",
+        "Camtasia Studio"
+      ]
+    },
+    {
+      "group": "Mise en page",
+      "items": [
+        "InDesign"
+      ]
+    },
+    {
+      "group": "Temps réel",
+      "items": [
+        "Unreal Engine"
+      ]
+    }
+  ],
+  "offscreen": "Dessin et travaux manuels pour la méthode et la précision, lecture, informatique, et tir à l'arc pour la concentration."
+}

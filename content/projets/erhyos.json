@@ -1,0 +1,42 @@
+{
+  "title": "Erhyos",
+  "slug": "erhyos",
+  "order": 190,
+  "file": "erhyos_fiche.png",
+  "kind": "Character design, commande",
+  "categories": [
+    "character-design",
+    "branding"
+  ],
+  "summary": "Une créature à bois de cerf et ailes de chouette, sa fiche de vues, douze expressions et un logo en V.",
+  "intro": [
+    "Commande réalisée pour Vhalfendir. Erhyos a le pelage crème, des bois sombres sertis de cristaux bleus et des ailes de chouette. La fiche le montre de face, de profil et de dos, puis décline douze expressions, du calme aux larmes.",
+    "Le logo reprend le losange de son front dans un V effilé."
+  ],
+  "software": [],
+  "skills": [
+    "Character design",
+    "Expressions",
+    "Turnaround",
+    "Logo"
+  ],
+  "cover": {
+    "image": "/works/erhyos/fiche.webp",
+    "alt": "Fiche d'Erhyos : grande pose, trois vues et douze expressions légendées"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Le logo",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/erhyos/logo.webp",
+          "alt": "Logo en V noir avec un losange, rappel du front d'Erhyos"
+        }
+      ]
+    }
+  ]
+}

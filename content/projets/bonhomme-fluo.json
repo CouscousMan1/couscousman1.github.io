@@ -1,0 +1,96 @@
+{
+  "title": "Bonhomme Fluo",
+  "slug": "bonhomme-fluo",
+  "order": 70,
+  "file": "bonhomme_fluo.stl",
+  "kind": "Mascotte, du logo à la figurine",
+  "categories": [
+    "character-design",
+    "branding",
+    "sculpt-3d",
+    "figurines"
+  ],
+  "summary": "Une mascotte à tête de planète passée du logo à la figurine imprimée et peinte.",
+  "intro": [
+    "Le personnage existait d'abord en logo : un globe souriant, lunettes noires, veste jaune fluo. Je l'ai développé en volume avec une tenue complète, ceinture équipée et bottes, puis présenté en planche de quatre vues.",
+    "La figurine a ensuite été imprimée en plusieurs pièces, apprêtée au mastic et peinte à la main."
+  ],
+  "software": [],
+  "skills": [
+    "Character design",
+    "Logo",
+    "Sculpt 3D",
+    "Impression 3D",
+    "Peinture"
+  ],
+  "cover": {
+    "image": "/works/bonhomme-fluo/turnaround.webp",
+    "alt": "Quatre vues du Bonhomme Fluo : tête-globe, lunettes noires, veste jaune"
+  },
+  "coverStage": "paper",
+  "steps": [
+    {
+      "title": "Logo",
+      "text": "Le personnage en buste, dans un médaillon."
+    },
+    {
+      "title": "Sculpt",
+      "text": "Corps entier, accessoires et pose mains jointes."
+    },
+    {
+      "title": "Impression",
+      "text": "Tête, lunettes, corps et socle imprimés séparément."
+    },
+    {
+      "title": "Finition",
+      "text": "Mastic en aérosol pour l'apprêt, puis peinture."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Du logo au volume",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/bonhomme-fluo/logo.webp",
+          "alt": "Logo Bonhomme Fluo : globe souriant à lunettes noires dans un cercle"
+        },
+        {
+          "image": "/works/bonhomme-fluo/clay.webp",
+          "alt": "Sculpt brut du Bonhomme Fluo sous trois angles"
+        }
+      ]
+    },
+    {
+      "title": "Planche de présentation",
+      "layout": "wide",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/bonhomme-fluo/turnaround.webp",
+          "alt": "Rendu couleur du Bonhomme Fluo en quatre vues"
+        }
+      ]
+    },
+    {
+      "title": "Fabrication",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/bonhomme-fluo/parts.webp",
+          "alt": "Pièces imprimées en blanc : globe, lunettes, socle"
+        },
+        {
+          "image": "/works/bonhomme-fluo/print.webp",
+          "alt": "Globe et mains imprimés sur le plan de travail"
+        },
+        {
+          "image": "/works/bonhomme-fluo/paint.webp",
+          "alt": "Pièces apprêtées au mastic et figurine en cours de peinture"
+        }
+      ]
+    }
+  ]
+}

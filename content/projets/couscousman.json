@@ -1,0 +1,46 @@
+{
+  "title": "CouscousMan",
+  "slug": "couscousman",
+  "order": 180,
+  "file": "couscousman.png",
+  "kind": "Alter ego",
+  "categories": [
+    "character-design",
+    "illustration"
+  ],
+  "summary": "Mon double dessiné, signature de mes réseaux sous le nom CouscousArt.",
+  "intro": [
+    "Deux versions de moi : un avatar façon figurine, masque moustachu et stylet à la main, et un autoportrait dans le style de JoJo, onomatopées comprises."
+  ],
+  "software": [
+    "Procreate"
+  ],
+  "skills": [
+    "Character design",
+    "Stylisation",
+    "Autoportrait"
+  ],
+  "cover": {
+    "image": "/works/couscousman/avatar.webp",
+    "alt": "Avatar CouscousMan : masque à moustache, costume noir, stylet à la main"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Deux styles",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/couscousman/avatar.webp",
+          "alt": "Avatar CouscousMan en pied"
+        },
+        {
+          "image": "/works/couscousman/manga.webp",
+          "alt": "Autoportrait manga, lunettes rondes, onomatopées japonaises"
+        }
+      ]
+    }
+  ]
+}

@@ -1,69 +1,157 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ViewTransition } from "react";
+import { HeroDesktop } from "@/components/HeroDesktop";
+import { CategoryIndex } from "@/components/CategoryIndex";
+import { Footer } from "@/components/Footer";
+import { ArtImage, Win } from "@/components/ui";
+import { categories, getProject, home, projects, projectsIn, type Project } from "@/data/projects";
+
+/**
+ * Mise en page éditoriale de la sélection : tailles et décalages volontairement différents.
+ * Les projets choisis viennent de /admin (Accueil > Sélection) ; le motif se répète au-delà de six.
+ */
+const layout: { span: string; offset?: string }[] = [
+  { span: "md:col-span-7" },
+  { span: "md:col-span-4 md:col-start-9", offset: "md:mt-40" },
+  { span: "md:col-span-6", offset: "md:-mt-10" },
+  { span: "md:col-span-4 md:col-start-8", offset: "md:mt-24" },
+  { span: "md:col-span-7 md:col-start-1", offset: "md:mt-6" },
+  { span: "md:col-span-4 md:col-start-9", offset: "md:mt-32" },
+];
+
+function Feature({ project, span, offset = "", priority }: { project: Project; span: string; offset?: string; priority?: boolean }) {
+  return (
+    <li className={`${span} ${offset}`}>
+      <Link href={`/projets/${project.slug}/`} className="group block">
+        <div className="win transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[8px_8px_0_var(--color-ink)]">
+          <div className="win-bar group-hover:bg-titre group-hover:text-white">
+            <span className="truncate">{project.file}</span>
+          </div>
+          <div className={project.coverStage === "dark" ? "stage-dark" : "stage-paper"}>
+            <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+              <ArtImage
+                slug={project.slug}
+                id={project.cover.id}
+                alt={project.cover.alt}
+                priority={priority}
+                sizes="(min-width: 768px) 60vw, 100vw"
+                className="block h-auto w-full"
+              />
+            </ViewTransition>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-muted">{project.kind}</p>
+        <h3 className="pixel mt-1.5 text-xl leading-tight md:text-2xl">{project.title}</h3>
+        <p className="mt-2 max-w-[52ch] text-muted">{project.summary}</p>
+      </Link>
+    </li>
+  );
+}
 
 export default function Home() {
+  // Une discipline sans projet (possible après une modification dans /admin) n'apparaît pas.
+  const rows = categories.flatMap((c) => {
+    const list = projectsIn(c.slug);
+    const first = list[0];
+    return first ? [{ ...c, count: list.length, preview: { slug: first.slug, shot: first.cover, stage: first.coverStage } }] : [];
+  });
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <HeroDesktop tagline={home.tagline} intro={home.intro} />
+
+      {/* Sélection */}
+      <section aria-labelledby="selection" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+          <h2 id="selection" className="pixel text-[clamp(2rem,5vw,3.75rem)] leading-none">
+            <span className="lettrine">S</span>élection
+          </h2>
+          <Link href="/projets/" className="link pixel text-sm">
+            Les {projects.length} projets
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-12">
+          {home.selection.map((slug, n) => {
+            const p = getProject(slug)!;
+            const l = layout[n % layout.length];
+            return <Feature key={slug} project={p} span={l.span} offset={l.offset} priority={n === 0} />;
+          })}
+        </ul>
+      </section>
+
+      {/* L'atelier : la chaîne complète, sur un même personnage */}
+      <section aria-labelledby="atelier" className="mt-32 border-y-2 border-ink bg-paper md:mt-44">
+        <div className="mx-auto max-w-[1600px] px-4 py-20 md:px-8 md:py-28">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-16">
+            <h2 id="atelier" className="pixel text-[clamp(2rem,5vw,3.75rem)] leading-[0.95]">
+              Un personnage, trois états
+            </h2>
+            <p className="max-w-[58ch] self-end text-lg text-muted">
+              Ce qui relie mes projets : je ne m&apos;arrête pas à l&apos;écran. Le Bonhomme Fluo est né en logo, a pris
+              du volume en sculpt, puis a été imprimé en pièces, apprêté et peint à la main.
+            </p>
+          </div>
+          <ol className="mt-14 grid gap-8 md:grid-cols-3">
+            {[
+              { id: "logo", stage: "paper", title: "Le dessin", text: "Le logo d'origine : un globe souriant à lunettes noires." },
+              { id: "clay", stage: "paper", title: "Le sculpt", text: "Corps entier, tenue et pose, présentés en trois vues." },
+              { id: "paint", stage: "paper", title: "L'objet", text: "Pièces imprimées, mastic en aérosol, peinture." },
+            ].map((s, n) => (
+              <li key={s.id}>
+                <Win title={`etape_${n + 1}`} meta={`${n + 1}/3`} bodyClassName="stage-paper">
+                  <ArtImage
+                    slug="bonhomme-fluo"
+                    id={s.id}
+                    alt={`Bonhomme Fluo, ${s.title.toLowerCase()}`}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="mx-auto block aspect-[4/3] h-auto w-full object-contain"
+                  />
+                </Win>
+                <h3 className="pixel mt-5 text-lg">
+                  {n + 1}. {s.title}
+                </h3>
+                <p className="mt-1 text-muted">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/projets/bonhomme-fluo/" className="cta mt-12">
+            Voir le projet Bonhomme Fluo
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Disciplines */}
+      <section aria-labelledby="disciplines" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
+        <h2 id="disciplines" className="pixel mb-10 text-[clamp(2rem,5vw,3.75rem)] leading-none">
+          <span className="lettrine">D</span>isciplines
+        </h2>
+        <CategoryIndex rows={rows} />
+      </section>
+
+      {/* À propos, en bref */}
+      <section aria-labelledby="bref" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-20">
+          <Win title="couscousman.png" bodyClassName="stage-paper" className="mx-auto w-full max-w-[18rem] -rotate-2">
+            <ArtImage slug="couscousman" id="avatar" alt="Avatar CouscousMan, mon alter ego dessiné" sizes="288px" className="block h-auto w-full" />
+          </Win>
+          <div>
+            <h2 id="bref" className="font-serif text-[clamp(2rem,4vw,3.25rem)] italic leading-[1.05]">
+              {home.teaserTitle}
+            </h2>
+            <p className="mt-6 max-w-[60ch] text-lg text-muted">{home.teaserText}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/a-propos/" className="cta cta-ghost">
+                Mon parcours
+              </Link>
+              <Link href="/contact/" className="cta">
+                Me contacter
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </>
   );
 }

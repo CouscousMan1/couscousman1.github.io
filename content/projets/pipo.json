@@ -1,0 +1,56 @@
+{
+  "title": "Pipo, animatique",
+  "slug": "pipo",
+  "order": 40,
+  "file": "animatique_pipo.mp4",
+  "kind": "Animatique 2D",
+  "categories": [
+    "animation",
+    "bd-storyboard",
+    "character-design"
+  ],
+  "summary": "Le chapeau de Pipo s'envole, une chèvre s'en empare. Un personnage, un storyboard en 20 plans, une animatique… et une fin qui dérape.",
+  "intro": [
+    "Pipo dort au soleil quand le vent emporte son chapeau. Il le poursuit, trébuche, et découvre qu'une chèvre l'a récupéré. Le storyboard découpe l'histoire en 20 plans et varie les valeurs : plan d'ensemble, gros plan, insert, contre-plongée, plan subjectif.",
+    "L'animatique ne s'arrête pas au « The End » : elle bascule dans l'horreur, avec un écran d'erreur, du glitch et des images macabres."
+  ],
+  "software": [],
+  "skills": [
+    "Character design",
+    "Storyboard",
+    "Animatique",
+    "Mise en scène"
+  ],
+  "cover": {
+    "image": "/works/pipo/turnaround.webp",
+    "alt": "Pipo de face, de trois quarts et de dos : chapeau marron, salopette bleue, t-shirt jaune"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "L'animatique",
+      "text": "Attention : après le générique de fin, la vidéo contient des images macabres (sang, pendaison).",
+      "layout": "video",
+      "stage": "paper",
+      "video": {
+        "src": "/works/pipo/animatique.mp4",
+        "poster": "/works/pipo/poster.webp",
+        "label": "Animatique de Pipo, 48 secondes"
+      },
+      "shots": []
+    },
+    {
+      "title": "Storyboard",
+      "text": "Chaque case porte son numéro de plan, l'action et la valeur de cadrage.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/pipo/storyboard.webp",
+          "alt": "Storyboard de Pipo en 20 plans annotés"
+        }
+      ]
+    }
+  ]
+}

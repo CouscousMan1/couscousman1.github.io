@@ -1,0 +1,64 @@
+{
+  "title": "Pop art",
+  "slug": "pop-art",
+  "order": 210,
+  "file": "pop_art/",
+  "kind": "Série et commandes",
+  "categories": [
+    "illustration"
+  ],
+  "summary": "Visages déstructurés, détournements et une toile pour un cabinet de podologie.",
+  "intro": [
+    "Une série où je casse les codes : le Banksy de la petite fille au ballon recomposé, un grand visage en aplats pour la maison de mes parents, une Marilyn réalisée sur commande, un visage aux larmes dorées, une silhouette d'ombre aux yeux rouges réalisée sur commande, et un Captain America podologue pour un cabinet."
+  ],
+  "software": [],
+  "skills": [
+    "Illustration",
+    "Aplats",
+    "Commande"
+  ],
+  "cover": {
+    "image": "/works/pop-art/visage.webp",
+    "alt": "Grand visage en aplats colorés, style pop art"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "La série",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/pop-art/visage.webp",
+          "alt": "Visage déstructuré en aplats, grande toile",
+          "caption": "Grande toile pour la maison de mes parents"
+        },
+        {
+          "image": "/works/pop-art/marilyn.webp",
+          "alt": "Marilyn en dégradé rose, vert et orange",
+          "caption": "Commande"
+        },
+        {
+          "image": "/works/pop-art/banksy.webp",
+          "alt": "Petite fille au ballon de Banksy, éclaboussures",
+          "caption": "Casser les codes de Banksy"
+        },
+        {
+          "image": "/works/pop-art/larmes.webp",
+          "alt": "Visage en noir et blanc aux larmes dorées"
+        },
+        {
+          "image": "/works/pop-art/podo-america.webp",
+          "alt": "Captain America masqué, lettrage Podologia",
+          "caption": "Pour un cabinet de podologie"
+        },
+        {
+          "image": "/works/pop-art/silhouette.webp",
+          "alt": "Silhouette noire aux yeux rouges entourée de volutes d'ombre",
+          "caption": "Commande de toile"
+        }
+      ]
+    }
+  ]
+}

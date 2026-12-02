@@ -1,0 +1,50 @@
+{
+  "title": "Pilotes de Formule 1",
+  "slug": "pilotes-f1",
+  "order": 170,
+  "file": "f1_portraits.procreate",
+  "kind": "Série de portraits",
+  "categories": [
+    "illustration"
+  ],
+  "summary": "Charles Leclerc, Oscar Piastri et Kimi Antonelli, aux couleurs de leurs écuries.",
+  "intro": [
+    "Trois portraits construits sur le même gabarit : numéro du pilote, fond à la couleur de l'écurie, combinaison détaillée. La série fonctionne comme une collection d'affiches."
+  ],
+  "software": [
+    "Procreate"
+  ],
+  "skills": [
+    "Portrait",
+    "Ressemblance",
+    "Couleur",
+    "Série"
+  ],
+  "cover": {
+    "image": "/works/pilotes-f1/leclerc.webp",
+    "alt": "Portrait de Charles Leclerc, numéro 16, fond rouge"
+  },
+  "coverStage": "paper",
+  "steps": [],
+  "sections": [
+    {
+      "title": "La série",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/works/pilotes-f1/leclerc.webp",
+          "alt": "Charles Leclerc, numéro 16, combinaison rouge"
+        },
+        {
+          "image": "/works/pilotes-f1/piastri.webp",
+          "alt": "Oscar Piastri, numéro 81, fond orange"
+        },
+        {
+          "image": "/works/pilotes-f1/antonelli.webp",
+          "alt": "Kimi Antonelli, numéro 12, fond turquoise"
+        }
+      ]
+    }
+  ]
+}

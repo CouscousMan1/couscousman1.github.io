@@ -1,0 +1,49 @@
+{
+  "title": "King",
+  "slug": "king",
+  "order": 130,
+  "file": "king_figurine.obj",
+  "kind": "Fan art, figurine stylisée",
+  "categories": [
+    "sculpt-3d",
+    "character-design"
+  ],
+  "summary": "Une figurine aux couleurs franches, pensée comme un jouet de collection.",
+  "intro": [
+    "Grosse tête, grands yeux, cornes violettes : les proportions sont poussées vers le jouet. Le personnage est présenté sous quatre angles avec ses aplats de couleur."
+  ],
+  "credit": "Personnage de The Owl House, créé par Dana Terrace.",
+  "software": [],
+  "skills": [
+    "Sculpt stylisé",
+    "Proportions",
+    "Couleur"
+  ],
+  "cover": {
+    "image": "/works/king/three-quarter.webp",
+    "alt": "Figurine de King de trois quarts, tête orange et cornes violettes"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Quatre vues",
+      "layout": "trio",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/king/front.webp",
+          "alt": "King de face"
+        },
+        {
+          "image": "/works/king/back.webp",
+          "alt": "King de dos"
+        },
+        {
+          "image": "/works/king/side.webp",
+          "alt": "King de profil"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Études de sculpt",
+  "slug": "etudes-sculpt",
+  "order": 150,
+  "file": "etudes/",
+  "kind": "Série",
+  "categories": [
+    "sculpt-3d"
+  ],
+  "summary": "Cinq sujets pour travailler des registres différents : créature, caricature, objet, masques.",
+  "intro": [
+    "Un footballeur caricaturé en pleine course, le monstre du Loch Ness, Billy sur son tricycle, deux variantes du masque de Ghostface et une chope en bois cerclée."
+  ],
+  "credit": "Billy (Saw) et le masque de Ghostface (Scream) sont des fan arts.",
+  "software": [],
+  "skills": [
+    "Sculpt",
+    "Caricature",
+    "Hard surface simple",
+    "Silhouette"
+  ],
+  "cover": {
+    "image": "/works/etudes-sculpt/footballer.webp",
+    "alt": "Footballeur caricaturé en pleine course, couleurs vives"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "La série",
+      "layout": "trio",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/etudes-sculpt/footballer.webp",
+          "alt": "Footballeur caricaturé"
+        },
+        {
+          "image": "/works/etudes-sculpt/nessie.webp",
+          "alt": "Monstre du Loch Ness"
+        },
+        {
+          "image": "/works/etudes-sculpt/billy.webp",
+          "alt": "Billy sur son tricycle"
+        },
+        {
+          "image": "/works/etudes-sculpt/ghostface.webp",
+          "alt": "Deux masques de Ghostface, l'un tirant la langue"
+        },
+        {
+          "image": "/works/etudes-sculpt/tankard.webp",
+          "alt": "Chope en bois cerclée, tête de mort gravée"
+        }
+      ]
+    }
+  ]
+}

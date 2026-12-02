@@ -1,0 +1,44 @@
+{
+  "title": "Le masque de pierre",
+  "slug": "stone-mask",
+  "order": 110,
+  "file": "masque_de_pierre.png",
+  "kind": "Fan art, sculpt et rendu",
+  "categories": [
+    "sculpt-3d"
+  ],
+  "summary": "Un masque fissuré, intégré dans un décor naturel pour le faire exister comme un vrai objet.",
+  "intro": [
+    "Tout le travail porte sur la matière : pierre granuleuse, fissures, arêtes du visage. Le rendu en extérieur, sous la lumière d'un sous-bois, vend l'illusion d'un objet ancien posé au sol."
+  ],
+  "credit": "Objet de JoJo's Bizarre Adventure, créé par Hirohiko Araki.",
+  "software": [],
+  "skills": [
+    "Sculpt de surfaces",
+    "Matière",
+    "Intégration et rendu"
+  ],
+  "cover": {
+    "image": "/works/stone-mask/hero.webp",
+    "alt": "Masque de pierre fissuré posé dans un sous-bois"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Intégration",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/stone-mask/side.webp",
+          "alt": "Masque de pierre de trois quarts, au sol"
+        },
+        {
+          "image": "/works/stone-mask/duo.webp",
+          "alt": "Deux vues du masque côte à côte en décor naturel"
+        }
+      ]
+    }
+  ]
+}

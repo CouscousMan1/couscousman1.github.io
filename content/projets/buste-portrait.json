@@ -1,0 +1,47 @@
+{
+  "title": "Buste au bonnet",
+  "slug": "buste-portrait",
+  "order": 140,
+  "file": "buste_portrait.obj",
+  "kind": "Portrait d'après photos",
+  "categories": [
+    "sculpt-3d"
+  ],
+  "summary": "Un portrait réaliste sculpté d'après des photos de référence : rides, bonnet en maille, cigarette.",
+  "intro": [
+    "Un visage marqué, où la ressemblance passe par les rides, les poches sous les yeux et l'asymétrie de la bouche. Le bonnet en maille et le col de la veste demandent un traitement de matière différent de la peau."
+  ],
+  "software": [],
+  "skills": [
+    "Sculpt réaliste",
+    "Ressemblance",
+    "Détail de matières"
+  ],
+  "cover": {
+    "image": "/works/buste-portrait/front.webp",
+    "alt": "Buste d'homme âgé au bonnet à pompon, cigarette aux lèvres, de face"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Autour du visage",
+      "layout": "trio",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/works/buste-portrait/three-quarter.webp",
+          "alt": "Buste de trois quarts"
+        },
+        {
+          "image": "/works/buste-portrait/high.webp",
+          "alt": "Buste en vue plongeante"
+        },
+        {
+          "image": "/works/buste-portrait/profile.webp",
+          "alt": "Buste de profil"
+        }
+      ]
+    }
+  ]
+}
