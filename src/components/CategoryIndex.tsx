@@ -42,11 +42,11 @@ export function CategoryIndex({ rows }: { rows: Row[] }) {
                 }`}
               >
                 {on ? <FolderOpen aria-hidden size={22} /> : <FolderClosed aria-hidden size={22} />}
-                <span className="pixel text-lg leading-tight md:text-2xl">{r.label}</span>
+                <span className="display text-lg leading-tight md:text-2xl">{r.label}</span>
                 <span className={`col-span-3 col-start-2 row-start-2 text-[0.95rem] md:col-span-1 md:col-start-3 md:row-start-1 ${on ? "text-white/85" : "text-muted"}`}>
                   {r.description}
                 </span>
-                <span className="pixel col-start-3 row-start-1 text-xs md:col-start-4">
+                <span className="display col-start-3 row-start-1 text-xs md:col-start-4">
                   {r.count} {r.count > 1 ? "projets" : "projet"}
                 </span>
               </Link>

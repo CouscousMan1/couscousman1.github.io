@@ -7,7 +7,17 @@ import { site } from "@/lib/site";
 type Status = { kind: "idle" | "sending" | "sent" | "mail" | "error"; text?: string };
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
-const subjects = ["Recrutement", "Projet ou commande", "Autre"];
+const subjects = [
+  "Recrutement",
+  "Projet ou commande",
+  "Information",
+  "Juste pour taper la discute (j'ai pas d'amis)",
+  "Dire bonjour à Ati (il aime les caresses)",
+  "Me donner ta meilleure recette de couscous",
+  "Débat urgent : pain au chocolat ou chocolatine ?",
+  "Me demander si les fantômes ont des orteils",
+  "Autre",
+];
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -62,14 +72,14 @@ export function ContactForm() {
     <form noValidate onSubmit={onSubmit} className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="pixel text-xs">
+          <label htmlFor="name" className="display text-xs">
             Nom
           </label>
           <input id="name" name="name" autoComplete="name" className={field} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
           {errors.name && <p id="name-err" className="mt-1.5 text-sm text-[#b3261e]">{errors.name}</p>}
         </div>
         <div>
-          <label htmlFor="email" className="pixel text-xs">
+          <label htmlFor="email" className="display text-xs">
             E-mail
           </label>
           <input id="email" name="email" type="email" autoComplete="email" className={field} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} />
@@ -77,7 +87,7 @@ export function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="subject" className="pixel text-xs">
+        <label htmlFor="subject" className="display text-xs">
           Objet
         </label>
         <select id="subject" name="subject" className={field} defaultValue={subjects[0]}>
@@ -87,7 +97,7 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="message" className="pixel text-xs">
+        <label htmlFor="message" className="display text-xs">
           Message
         </label>
         <textarea id="message" name="message" rows={7} className={field} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />

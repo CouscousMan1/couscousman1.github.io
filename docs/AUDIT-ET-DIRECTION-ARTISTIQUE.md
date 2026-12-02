@@ -126,3 +126,22 @@ CONTACT            formulaire (ouvre ta messagerie prérempli) + coordonnées
 - Plus de mention d'école ni d'année de bachelor : « En formation animation 2D/3D et jeu vidéo ».
 - LinkedIn ajouté. Langues et Camtasia Studio repris du CV « Animation, JV ».
 - Musique de fond originale (composée pour le site, générée par Web Audio), coupée par défaut.
+
+## Mise à jour : nouvelle direction artistique « CouscousComics » (décembre 2026)
+
+À la demande de Jérémy, le bureau rétro CouscousOS laisse place à une DA **pop art, cartoon, WTF et drôle**.
+L'ancienne version reste dans l'historique Git du dépôt.
+
+- **Couleurs** : encre noire, papier blanc, jaune pop `#ffe01b`, rouge pétard `#ff3b2f`, bleu BD `#1e6bff`,
+  rose chewing-gum `#ff5cc8`, sur des points Ben-Day bleu pâle.
+- **Typographie** : Luckiest Guy (titres de couverture, lettres jaunes cernées d'encre, initiale rouge)
+  et Bricolage Grotesque (textes, légèrement bancale, très lisible).
+- **Composants** : cases de BD arrondies à ombre dure et cartouche jaune, boutons autocollants penchés,
+  bulles de dialogue, fond à rayons de soleil sur l'accueil, bandeau à trame rose.
+- **Moment WTF (un seul, sur l'accueil)** : les « O » de CouscousArt sont des yeux globuleux qui suivent
+  la souris ; un clic dans le vide déclenche un feu d'artifice et une onomatopée (BOUM !, PAF !, COUSCOUS !…).
+  Désactivé pour les personnes qui demandent moins d'animations.
+- **Musique « Feu d'artifice »** : boucle originale en ré majeur à 124 BPM, piano, guitare en cordes pincées
+  (Karplus-Strong), synthé lead et arpège, basse, batterie, et feux d'artifice sonores (fusée qui siffle,
+  boum, crépitements) avant chaque refrain. Toujours coupée par défaut.
+- **Œuvres** : aucune image recadrée, aucune œuvre retirée ; seul l'habillage change.

@@ -1,514 +1,482 @@
 {
- "ati/walk": {
-  "w": 2400,
-  "h": 1800
- },
- "ati/emblem": {
-  "w": 1500,
-  "h": 2000
- },
- "ati/figure-side": {
-  "w": 582,
-  "h": 1024
- },
- "ati/figure-front": {
-  "w": 607,
-  "h": 1024
- },
- "ati/render-trio": {
-  "w": 2400,
-  "h": 1800
- },
- "ati/helmet-a": {
-  "w": 1024,
-  "h": 768
- },
- "ati/helmet-b": {
-  "w": 896,
-  "h": 1024
- },
- "ati/cover-bd": {
-  "w": 1516,
-  "h": 2400
- },
- "ati/bd-1": {
-  "w": 647,
-  "h": 1024
- },
- "ati/bd-3": {
-  "w": 647,
-  "h": 1024
- },
- "ati/bd-bug": {
-  "w": 647,
-  "h": 1024
- },
- "ati/bd-bug-2": {
-  "w": 647,
-  "h": 1024
- },
- "ati/bd-last": {
-  "w": 768,
-  "h": 1024
- },
- "ati/brand-hoodies": {
-  "w": 1987,
-  "h": 2400
- },
- "ati/brand-logo": {
-  "w": 2400,
-  "h": 1451
- },
- "heros-dragibus/planche-1": {
-  "w": 818,
-  "h": 1280
- },
- "heros-dragibus/planche-2": {
-  "w": 787,
-  "h": 1280
- },
- "heros-dragibus/planche-3": {
-  "w": 795,
-  "h": 1280
- },
- "heros-dragibus/planche-4": {
-  "w": 796,
-  "h": 1280
- },
- "heros-dragibus/carnet-univers": {
-  "w": 1512,
-  "h": 2016
- },
- "heros-dragibus/carnet-scenario": {
-  "w": 1512,
-  "h": 2016
- },
- "heros-dragibus/carnet-persos": {
-  "w": 960,
-  "h": 1280
- },
- "heros-dragibus/carnet-maya": {
-  "w": 960,
-  "h": 1280
- },
- "tony-chopper/front": {
-  "w": 786,
-  "h": 1024
- },
- "tony-chopper/three-quarter": {
-  "w": 781,
-  "h": 1024
- },
- "tony-chopper/side": {
-  "w": 659,
-  "h": 1024
- },
- "tony-chopper/back": {
-  "w": 798,
-  "h": 1024
- },
- "tony-chopper/print-head": {
-  "w": 697,
-  "h": 1024
- },
- "tony-chopper/print-face": {
-  "w": 1024,
-  "h": 995
- },
- "tony-chopper/print-parts": {
-  "w": 743,
-  "h": 1024
- },
- "tony-chopper/assembly": {
-  "w": 717,
-  "h": 1024
- },
- "tony-chopper/assembly-2": {
-  "w": 920,
-  "h": 1024
- },
- "tony-chopper/assembly-3": {
-  "w": 603,
-  "h": 1024
- },
- "bonhomme-fluo/turnaround": {
-  "w": 1024,
-  "h": 557
- },
- "bonhomme-fluo/logo": {
-  "w": 768,
-  "h": 1024
- },
- "bonhomme-fluo/clay": {
-  "w": 1024,
-  "h": 768
- },
- "bonhomme-fluo/print": {
-  "w": 1024,
-  "h": 936
- },
- "bonhomme-fluo/parts": {
-  "w": 863,
-  "h": 1024
- },
- "bonhomme-fluo/paint": {
-  "w": 1024,
-  "h": 768
- },
- "hercule/views": {
-  "w": 1024,
-  "h": 768
- },
- "hercule/painted": {
-  "w": 1024,
-  "h": 768
- },
- "hercule/process": {
-  "w": 1024,
-  "h": 768
- },
- "hercule/print": {
-  "w": 735,
-  "h": 1024
- },
- "buste-eminem/views": {
-  "w": 1024,
-  "h": 768
- },
- "buste-eminem/painted": {
-  "w": 1024,
-  "h": 768
- },
- "buste-eminem/print": {
-  "w": 683,
-  "h": 1024
- },
- "bmo/print-paint": {
-  "w": 1024,
-  "h": 768
- },
- "caine/hero": {
-  "w": 2097,
-  "h": 1950
- },
- "caine/full": {
-  "w": 1052,
-  "h": 1302
- },
- "caine/pose": {
-  "w": 819,
-  "h": 1316
- },
- "caine/scene": {
-  "w": 1548,
-  "h": 870
- },
- "stone-mask/hero": {
-  "w": 1785,
-  "h": 1493
- },
- "stone-mask/side": {
-  "w": 2400,
-  "h": 1441
- },
- "stone-mask/duo": {
-  "w": 2400,
-  "h": 1252
- },
- "autoportrait/front": {
-  "w": 1550,
-  "h": 1904
- },
- "autoportrait/three-quarter": {
-  "w": 1566,
-  "h": 1891
- },
- "king/three-quarter": {
-  "w": 889,
-  "h": 1024
- },
- "king/front": {
-  "w": 564,
-  "h": 1024
- },
- "king/back": {
-  "w": 611,
-  "h": 1024
- },
- "king/side": {
-  "w": 567,
-  "h": 1024
- },
- "buste-portrait/front": {
-  "w": 887,
-  "h": 1024
- },
- "buste-portrait/three-quarter": {
-  "w": 814,
-  "h": 1024
- },
- "buste-portrait/high": {
-  "w": 818,
-  "h": 1024
- },
- "buste-portrait/profile": {
-  "w": 883,
-  "h": 1024
- },
- "etudes-sculpt/footballer": {
-  "w": 1290,
-  "h": 1155
- },
- "etudes-sculpt/nessie": {
-  "w": 1354,
-  "h": 920
- },
- "etudes-sculpt/billy": {
-  "w": 1072,
-  "h": 1728
- },
- "etudes-sculpt/ghostface": {
-  "w": 1094,
-  "h": 976
- },
- "etudes-sculpt/tankard": {
-  "w": 1081,
-  "h": 1072
- },
- "pilotes-f1/leclerc": {
-  "w": 1800,
-  "h": 2400
- },
- "pilotes-f1/piastri": {
-  "w": 1800,
-  "h": 2400
- },
- "pilotes-f1/antonelli": {
-  "w": 1800,
-  "h": 2400
- },
- "couscousman/avatar": {
-  "w": 1800,
-  "h": 2400
- },
- "couscousman/manga": {
-  "w": 1203,
-  "h": 2400
- },
- "pop-art/visage": {
-  "w": 1643,
-  "h": 2400
- },
- "pop-art/larmes": {
-  "w": 2400,
-  "h": 2400
- },
- "pop-art/marilyn": {
-  "w": 1225,
-  "h": 1274
- },
- "pop-art/banksy": {
-  "w": 797,
-  "h": 995
- },
- "pop-art/podo-america": {
-  "w": 490,
-  "h": 725
- },
- "identites-visuelles/coequipied": {
-  "w": 1038,
-  "h": 1219
- },
- "identites-visuelles/danhier": {
-  "w": 1818,
-  "h": 1350
- },
- "identites-visuelles/mservices": {
-  "w": 2400,
-  "h": 1799
- },
- "identites-visuelles/altc": {
-  "w": 2400,
-  "h": 653
- },
- "identites-visuelles/klub47": {
-  "w": 1697,
-  "h": 2400
- },
- "identites-visuelles/bobbypills": {
-  "w": 1800,
-  "h": 2400
- },
- "ati/monstres": {
-  "w": 1155,
-  "h": 2400
- },
- "ati/fier": {
-  "w": 1264,
-  "h": 1264
- },
- "pop-art/silhouette": {
-  "w": 2400,
-  "h": 2400
- },
- "identites-visuelles/bijou": {
-  "w": 1794,
-  "h": 2400
- },
- "identites-visuelles/ide": {
-  "w": 1407,
-  "h": 1400
- },
- "identites-visuelles/rotaract": {
-  "w": 2400,
-  "h": 1784
- },
- "identites-visuelles/altc-logo": {
-  "w": 1388,
-  "h": 2400
- },
- "the-detective/au-revoir": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/turnaround": {
-  "w": 2400,
-  "h": 1800
- },
- "the-detective/poses": {
-  "w": 2206,
-  "h": 2400
- },
- "the-detective/saxo": {
-  "w": 1500,
-  "h": 2400
- },
- "the-detective/pose-jojo": {
-  "w": 1339,
-  "h": 2400
- },
- "the-detective/logo": {
-  "w": 2400,
-  "h": 1922
- },
- "the-detective/charte": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/perso-principal": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/palette": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/logo-typo": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/zone-protection": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/univers": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/textures": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/accessoires": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/storyboard-couleur": {
-  "w": 1697,
-  "h": 2400
- },
- "the-detective/storyboard": {
-  "w": 1831,
-  "h": 2400
- },
- "the-detective/jaquette": {
-  "w": 2400,
-  "h": 1361
- },
- "the-detective/trailer-poster": {
-  "w": 2400,
-  "h": 1350
- },
- "pipo/turnaround": {
-  "w": 2400,
-  "h": 1530
- },
- "pipo/storyboard": {
-  "w": 1393,
-  "h": 2400
- },
- "pipo/poster": {
-  "w": 2400,
-  "h": 1350
- },
- "lifestyle/poster": {
-  "w": 2400,
-  "h": 1350
- },
- "lifestyle/juke-box": {
-  "w": 2400,
-  "h": 1350
- },
- "lifestyle/pochettes": {
-  "w": 2400,
-  "h": 1350
- },
- "erhyos/fiche": {
-  "w": 2400,
-  "h": 2236
- },
- "erhyos/logo": {
-  "w": 1615,
-  "h": 2046
- },
- "anatomie/aorte": {
-  "w": 1710,
-  "h": 1880
- },
- "anatomie/menisques": {
-  "w": 1846,
-  "h": 1879
- },
- "anatomie/tibia": {
-  "w": 1390,
-  "h": 2048
- },
- "anatomie/lcf": {
-  "w": 1919,
-  "h": 1383
- },
- "anatomie/coxofemorale": {
-  "w": 2400,
-  "h": 2392
- },
- "anatomie/coupe-jambe": {
-  "w": 1430,
-  "h": 1492
- },
- "anatomie/formes-pieds": {
-  "w": 1851,
-  "h": 1663
- },
- "anatomie/semelle-a": {
-  "w": 1683,
-  "h": 2400
- },
- "anatomie/semelle-b": {
-  "w": 1966,
-  "h": 2400
- },
- "anatomie/calcaneus": {
-  "w": 1731,
-  "h": 916
- }
+  "ati/walk": {
+    "w": 2400,
+    "h": 1800
+  },
+  "ati/emblem": {
+    "w": 1500,
+    "h": 2000
+  },
+  "ati/figure-side": {
+    "w": 582,
+    "h": 1024
+  },
+  "ati/figure-front": {
+    "w": 607,
+    "h": 1024
+  },
+  "ati/render-trio": {
+    "w": 2400,
+    "h": 1800
+  },
+  "ati/helmet-a": {
+    "w": 1024,
+    "h": 768
+  },
+  "ati/helmet-b": {
+    "w": 896,
+    "h": 1024
+  },
+  "ati/cover-bd": {
+    "w": 1516,
+    "h": 2400
+  },
+  "ati/bd-1": {
+    "w": 647,
+    "h": 1024
+  },
+  "ati/bd-3": {
+    "w": 647,
+    "h": 1024
+  },
+  "ati/bd-bug": {
+    "w": 647,
+    "h": 1024
+  },
+  "ati/bd-bug-2": {
+    "w": 647,
+    "h": 1024
+  },
+  "ati/bd-last": {
+    "w": 768,
+    "h": 1024
+  },
+  "ati/brand-hoodies": {
+    "w": 1987,
+    "h": 2400
+  },
+  "ati/brand-logo": {
+    "w": 2400,
+    "h": 1451
+  },
+  "tony-chopper/front": {
+    "w": 786,
+    "h": 1024
+  },
+  "tony-chopper/three-quarter": {
+    "w": 781,
+    "h": 1024
+  },
+  "tony-chopper/side": {
+    "w": 659,
+    "h": 1024
+  },
+  "tony-chopper/back": {
+    "w": 798,
+    "h": 1024
+  },
+  "tony-chopper/print-head": {
+    "w": 697,
+    "h": 1024
+  },
+  "tony-chopper/print-face": {
+    "w": 1024,
+    "h": 995
+  },
+  "tony-chopper/print-parts": {
+    "w": 743,
+    "h": 1024
+  },
+  "tony-chopper/assembly": {
+    "w": 717,
+    "h": 1024
+  },
+  "tony-chopper/assembly-2": {
+    "w": 920,
+    "h": 1024
+  },
+  "tony-chopper/assembly-3": {
+    "w": 603,
+    "h": 1024
+  },
+  "bonhomme-fluo/turnaround": {
+    "w": 1024,
+    "h": 557
+  },
+  "bonhomme-fluo/logo": {
+    "w": 768,
+    "h": 1024
+  },
+  "bonhomme-fluo/clay": {
+    "w": 1024,
+    "h": 768
+  },
+  "bonhomme-fluo/print": {
+    "w": 1024,
+    "h": 936
+  },
+  "bonhomme-fluo/parts": {
+    "w": 863,
+    "h": 1024
+  },
+  "bonhomme-fluo/paint": {
+    "w": 1024,
+    "h": 768
+  },
+  "hercule/views": {
+    "w": 1024,
+    "h": 768
+  },
+  "hercule/painted": {
+    "w": 1024,
+    "h": 768
+  },
+  "hercule/process": {
+    "w": 1024,
+    "h": 768
+  },
+  "hercule/print": {
+    "w": 735,
+    "h": 1024
+  },
+  "buste-eminem/views": {
+    "w": 1024,
+    "h": 768
+  },
+  "buste-eminem/painted": {
+    "w": 1024,
+    "h": 768
+  },
+  "buste-eminem/print": {
+    "w": 683,
+    "h": 1024
+  },
+  "bmo/print-paint": {
+    "w": 1024,
+    "h": 768
+  },
+  "caine/hero": {
+    "w": 2097,
+    "h": 1950
+  },
+  "caine/full": {
+    "w": 1052,
+    "h": 1302
+  },
+  "caine/pose": {
+    "w": 819,
+    "h": 1316
+  },
+  "caine/scene": {
+    "w": 1548,
+    "h": 870
+  },
+  "stone-mask/hero": {
+    "w": 1785,
+    "h": 1493
+  },
+  "stone-mask/side": {
+    "w": 2400,
+    "h": 1441
+  },
+  "stone-mask/duo": {
+    "w": 2400,
+    "h": 1252
+  },
+  "autoportrait/front": {
+    "w": 1550,
+    "h": 1904
+  },
+  "autoportrait/three-quarter": {
+    "w": 1566,
+    "h": 1891
+  },
+  "king/three-quarter": {
+    "w": 889,
+    "h": 1024
+  },
+  "king/front": {
+    "w": 564,
+    "h": 1024
+  },
+  "king/back": {
+    "w": 611,
+    "h": 1024
+  },
+  "king/side": {
+    "w": 567,
+    "h": 1024
+  },
+  "buste-portrait/front": {
+    "w": 887,
+    "h": 1024
+  },
+  "buste-portrait/three-quarter": {
+    "w": 814,
+    "h": 1024
+  },
+  "buste-portrait/high": {
+    "w": 818,
+    "h": 1024
+  },
+  "buste-portrait/profile": {
+    "w": 883,
+    "h": 1024
+  },
+  "etudes-sculpt/footballer": {
+    "w": 1290,
+    "h": 1155
+  },
+  "etudes-sculpt/nessie": {
+    "w": 1354,
+    "h": 920
+  },
+  "etudes-sculpt/billy": {
+    "w": 1072,
+    "h": 1728
+  },
+  "etudes-sculpt/ghostface": {
+    "w": 1094,
+    "h": 976
+  },
+  "etudes-sculpt/tankard": {
+    "w": 1081,
+    "h": 1072
+  },
+  "pilotes-f1/leclerc": {
+    "w": 1800,
+    "h": 2400
+  },
+  "pilotes-f1/piastri": {
+    "w": 1800,
+    "h": 2400
+  },
+  "pilotes-f1/antonelli": {
+    "w": 1800,
+    "h": 2400
+  },
+  "couscousman/avatar": {
+    "w": 1800,
+    "h": 2400
+  },
+  "couscousman/manga": {
+    "w": 1203,
+    "h": 2400
+  },
+  "pop-art/visage": {
+    "w": 1643,
+    "h": 2400
+  },
+  "pop-art/larmes": {
+    "w": 2400,
+    "h": 2400
+  },
+  "pop-art/marilyn": {
+    "w": 1225,
+    "h": 1274
+  },
+  "pop-art/banksy": {
+    "w": 797,
+    "h": 995
+  },
+  "pop-art/podo-america": {
+    "w": 490,
+    "h": 725
+  },
+  "identites-visuelles/coequipied": {
+    "w": 1038,
+    "h": 1219
+  },
+  "identites-visuelles/danhier": {
+    "w": 1818,
+    "h": 1350
+  },
+  "identites-visuelles/mservices": {
+    "w": 2400,
+    "h": 1799
+  },
+  "identites-visuelles/altc": {
+    "w": 2400,
+    "h": 653
+  },
+  "identites-visuelles/klub47": {
+    "w": 1697,
+    "h": 2400
+  },
+  "identites-visuelles/bobbypills": {
+    "w": 1800,
+    "h": 2400
+  },
+  "ati/monstres": {
+    "w": 1155,
+    "h": 2400
+  },
+  "ati/fier": {
+    "w": 1264,
+    "h": 1264
+  },
+  "pop-art/silhouette": {
+    "w": 2400,
+    "h": 2400
+  },
+  "identites-visuelles/bijou": {
+    "w": 1794,
+    "h": 2400
+  },
+  "identites-visuelles/ide": {
+    "w": 1407,
+    "h": 1400
+  },
+  "identites-visuelles/rotaract": {
+    "w": 2400,
+    "h": 1784
+  },
+  "identites-visuelles/altc-logo": {
+    "w": 1388,
+    "h": 2400
+  },
+  "the-detective/au-revoir": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/turnaround": {
+    "w": 2400,
+    "h": 1800
+  },
+  "the-detective/poses": {
+    "w": 2206,
+    "h": 2400
+  },
+  "the-detective/saxo": {
+    "w": 1500,
+    "h": 2400
+  },
+  "the-detective/pose-jojo": {
+    "w": 1339,
+    "h": 2400
+  },
+  "the-detective/logo": {
+    "w": 2400,
+    "h": 1922
+  },
+  "the-detective/charte": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/perso-principal": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/palette": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/logo-typo": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/zone-protection": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/univers": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/textures": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/accessoires": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/storyboard-couleur": {
+    "w": 1697,
+    "h": 2400
+  },
+  "the-detective/storyboard": {
+    "w": 1831,
+    "h": 2400
+  },
+  "the-detective/jaquette": {
+    "w": 2400,
+    "h": 1361
+  },
+  "the-detective/trailer-poster": {
+    "w": 2400,
+    "h": 1350
+  },
+  "pipo/turnaround": {
+    "w": 2400,
+    "h": 1530
+  },
+  "pipo/storyboard": {
+    "w": 1393,
+    "h": 2400
+  },
+  "pipo/poster": {
+    "w": 2400,
+    "h": 1350
+  },
+  "lifestyle/poster": {
+    "w": 2400,
+    "h": 1350
+  },
+  "lifestyle/juke-box": {
+    "w": 2400,
+    "h": 1350
+  },
+  "lifestyle/pochettes": {
+    "w": 2400,
+    "h": 1350
+  },
+  "erhyos/fiche": {
+    "w": 2400,
+    "h": 2236
+  },
+  "erhyos/logo": {
+    "w": 1615,
+    "h": 2046
+  },
+  "anatomie/aorte": {
+    "w": 1710,
+    "h": 1880
+  },
+  "anatomie/menisques": {
+    "w": 1846,
+    "h": 1879
+  },
+  "anatomie/tibia": {
+    "w": 1390,
+    "h": 2048
+  },
+  "anatomie/lcf": {
+    "w": 1919,
+    "h": 1383
+  },
+  "anatomie/coxofemorale": {
+    "w": 2400,
+    "h": 2392
+  },
+  "anatomie/coupe-jambe": {
+    "w": 1430,
+    "h": 1492
+  },
+  "anatomie/formes-pieds": {
+    "w": 1851,
+    "h": 1663
+  },
+  "anatomie/semelle-a": {
+    "w": 1683,
+    "h": 2400
+  },
+  "anatomie/semelle-b": {
+    "w": 1966,
+    "h": 2400
+  },
+  "anatomie/calcaneus": {
+    "w": 1731,
+    "h": 916
+  }
 }

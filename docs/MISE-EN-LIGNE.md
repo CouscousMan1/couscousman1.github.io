@@ -96,5 +96,5 @@ dans le dossier, sans clé. Envoie-les ensuite avec GitHub Desktop (Commit puis 
 | `scripts/build-content.mjs` | vérification du contenu et conversion des images avant publication |
 | `.github/workflows/deploy.yml` | publication automatique sur GitHub Pages |
 
-Le site, la musique et la direction artistique (CouscousOS) restent dans `src/` : les changer
+Le site, la musique et la direction artistique (CouscousComics, pop art) restent dans `src/` : les changer
 demande de toucher au code.

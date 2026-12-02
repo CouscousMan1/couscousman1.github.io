@@ -27,7 +27,7 @@ export function CategoryTabs({ active }: { active?: CategorySlug }) {
               }`}
             >
               {t.label}
-              <span className="pixel text-[0.625rem] opacity-70">{t.count}</span>
+              <span className="display text-[0.625rem] opacity-70">{t.count}</span>
             </Link>
           </li>
         ))}

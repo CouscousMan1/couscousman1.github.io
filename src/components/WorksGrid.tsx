@@ -37,7 +37,7 @@ export function WorksGrid({ projects }: { projects: Project[] }) {
                 </ViewTransition>
               </div>
               <div className="border-t-2 border-ink px-4 pb-4 pt-3">
-                <h3 className="pixel text-lg leading-tight">{p.title}</h3>
+                <h3 className="display text-lg leading-tight">{p.title}</h3>
                 <p className="mt-1 text-sm text-muted">{p.kind}</p>
               </div>
             </article>

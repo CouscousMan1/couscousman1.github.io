@@ -1,25 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif, Silkscreen } from "next/font/google";
+import { Bricolage_Grotesque, Luckiest_Guy } from "next/font/google";
 import { Taskbar } from "@/components/Taskbar";
+import { PageBoom } from "@/components/Boom";
+import { JojoLayer } from "@/components/JojoLayer";
+import { InlineScript } from "@/components/InlineScript";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const silkscreen = Silkscreen({
-  weight: ["400", "700"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-silkscreen",
-  display: "swap",
-});
-const serif = Instrument_Serif({
+const luckiest = Luckiest_Guy({
   weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  variable: "--font-luckiest",
   display: "swap",
 });
-const sans = Instrument_Sans({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-instrument-sans",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -47,20 +43,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#c4c4c0",
+  themeColor: "#ffe01b",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${silkscreen.variable} ${serif.variable} ${sans.variable}`}>
+    <html lang="fr" className={`${luckiest.variable} ${bricolage.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Ambiance choisie dans le menu (clair / foncé), appliquée avant l'affichage pour éviter un flash */}
+        <InlineScript
+          html={`try{var t=localStorage.getItem("ambiance");if(t==="clair"||t==="fonce")document.documentElement.dataset.theme=t}catch(e){}`}
+        />
+      </head>
       <body>
         <a
           href="#contenu"
-          className="pixel sr-only z-[60] bg-paper px-3 py-2 text-xs focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="display sr-only z-[60] bg-paper px-3 py-2 text-xs focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           Aller au contenu
         </a>
         <main id="contenu">{children}</main>
+        <PageBoom />
+        <JojoLayer />
         <Taskbar />
       </body>
     </html>

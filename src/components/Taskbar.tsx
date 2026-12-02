@@ -9,30 +9,13 @@ import { Instagram, Linkedin } from "@/components/BrandIcons";
 import { categories } from "@/data/categories";
 import { site } from "@/lib/site";
 import { MusicToggle } from "@/components/MusicToggle";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 
 const pages = [
   { href: "/projets/", label: "Projets", icon: LayoutGrid },
   { href: "/a-propos/", label: "À propos", icon: User },
   { href: "/contact/", label: "Contact", icon: Mail },
 ];
-
-function Clock() {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const fmt = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    const first = setTimeout(() => setNow(fmt()), 0);
-    const id = setInterval(() => setNow(fmt()), 15_000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-  }, []);
-  return (
-    <span className="pixel hidden min-w-[3.5rem] text-center text-[0.6875rem] sm:inline" aria-hidden="true">
-      {now ?? "--:--"}
-    </span>
-  );
-}
 
 export function Taskbar() {
   const pathname = usePathname();
@@ -83,23 +66,19 @@ export function Taskbar() {
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
             style={{ transformOrigin: "bottom left" }}
-            className="win absolute bottom-[calc(var(--taskbar-h)-2px)] left-1 flex w-[min(20rem,calc(100vw-0.5rem))] bg-chrome"
+            className="win absolute bottom-[calc(var(--taskbar-h)+0.25rem)] left-2 w-[min(21rem,calc(100vw-1rem))] -rotate-1"
           >
-            <div className="flex w-9 shrink-0 items-end justify-center bg-titre pb-3">
-              <span className="pixel rotate-180 text-sm text-white [writing-mode:vertical-rl]">
-                Couscous<b>OS</b>
-              </span>
-            </div>
-            <ul className="flex-1 py-1 text-[0.95rem]">
+            <p className="display border-b-3 border-ink bg-rose px-4 pb-1.5 pt-2.5 text-lg">Couscous menu !</p>
+            <ul className="py-1.5 text-[0.98rem] font-semibold">
               <MenuLink href="/" icon={<Home size={18} aria-hidden />}>Accueil</MenuLink>
               <MenuLink href="/projets/" icon={<LayoutGrid size={18} aria-hidden />}>Tous les projets</MenuLink>
-              <li className="mx-2 my-1 border-t-2 border-chrome-dark border-b-2 border-b-white" role="separator" />
+              <li className="mx-3 my-1.5 border-t-2 border-dashed border-ink" role="separator" />
               {categories.map((c) => (
                 <MenuLink key={c.slug} href={`/categories/${c.slug}/`} icon={<FolderOpen size={18} aria-hidden />}>
                   {c.label}
                 </MenuLink>
               ))}
-              <li className="mx-2 my-1 border-t-2 border-chrome-dark border-b-2 border-b-white" role="separator" />
+              <li className="mx-3 my-1.5 border-t-2 border-dashed border-ink" role="separator" />
               <MenuLink href="/a-propos/" icon={<User size={18} aria-hidden />}>À propos</MenuLink>
               <MenuLink href="/contact/" icon={<Mail size={18} aria-hidden />}>Contact</MenuLink>
               <li>
@@ -107,7 +86,7 @@ export function Taskbar() {
                   href={site.instagram.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 px-3 py-2 hover:bg-titre hover:text-white focus-visible:bg-titre focus-visible:text-white"
+                  className="flex items-center gap-3 px-3 py-2 hover:bg-jaune focus-visible:bg-jaune"
                 >
                   <Instagram size={18} aria-hidden /> Instagram @{site.instagram.handle}
                 </a>
@@ -117,62 +96,65 @@ export function Taskbar() {
                   href={site.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 px-3 py-2 hover:bg-titre hover:text-white focus-visible:bg-titre focus-visible:text-white"
+                  className="flex items-center gap-3 px-3 py-2 hover:bg-jaune focus-visible:bg-jaune"
                 >
                   <Linkedin size={18} aria-hidden /> LinkedIn
                 </a>
+              </li>
+              <li className="mx-3 my-1.5 border-t-2 border-dashed border-ink" role="separator" />
+              <li>
+                <ThemeSwitch />
               </li>
             </ul>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="flex h-[var(--taskbar-h)] items-center gap-1.5 border-t-2 border-white bg-chrome px-1.5 shadow-[0_-2px_0_var(--color-ink)]">
+      <div className="mx-2 mb-2 flex h-[3.5rem] items-center gap-1.5 rounded-full border-3 border-ink bg-jaune px-2 shadow-[4px_4px_0_var(--color-ink)] md:gap-2.5 md:px-2.5">
         <button
           ref={buttonRef}
           type="button"
-          className="bevel flex h-9 items-center gap-2 px-2.5 font-bold"
+          className="bevel flex h-10 items-center gap-2 !bg-rouge pl-1.5 pr-3.5 text-paper [-webkit-text-stroke:0.5px_var(--color-ink)] aria-expanded:!bg-rose"
           aria-expanded={open}
           aria-controls="menu-demarrer"
           onClick={() => setOpen((o) => !o)}
         >
-          <AtiGlyph />
-          Démarrer
+          <span className="grid size-7 place-items-center rounded-full border-2 border-ink bg-paper">
+            <AtiGlyph />
+          </span>
+          Menu
         </button>
-
-        <span className="mx-0.5 h-8 border-l-2 border-chrome-dark border-r-2 border-r-white" aria-hidden="true" />
 
         <Link
           href="/"
-          className="bevel hidden h-9 items-center px-2.5 md:flex"
+          className="bevel hidden h-10 items-center px-3.5 md:flex"
           aria-current={pathname === "/" ? "page" : undefined}
         >
           Jérémy Haddad
         </Link>
-        <ul className="flex min-w-0 flex-1 items-center gap-1.5">
+        <ul className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
           {pages.map(({ href, label, icon: Icon }) => (
             <li key={href}>
               <Link
                 href={href}
-                className="bevel flex h-9 items-center gap-2 px-2.5"
+                className="bevel flex h-10 items-center gap-2 px-3"
                 aria-current={isActive(href) ? "page" : undefined}
               >
-                <Icon size={16} aria-hidden className="shrink-0" />
-                <span className="max-[420px]:sr-only">{label}</span>
+                <Icon size={17} strokeWidth={2.5} aria-hidden className="shrink-0" />
+                <span className="max-[480px]:sr-only">{label}</span>
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex h-9 items-center gap-2 border-2 border-chrome-dark border-b-white border-r-white px-2">
+        <div className="relative flex h-10 items-center gap-2.5 rounded-full border-[2.5px] border-ink bg-paper px-3 shadow-[3px_3px_0_var(--color-ink)]">
           <MusicToggle />
-          <a href={site.instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram CouscousArt" className="hover:text-casque">
-            <Instagram size={16} aria-hidden />
+          <a href={site.instagram.url} target="_blank" rel="noreferrer" aria-label="Instagram CouscousArt" className="hidden hover:text-rose sm:block">
+            <Instagram size={17} aria-hidden />
           </a>
-          <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn de Jérémy Haddad" className="hover:text-titre">
-            <Linkedin size={16} aria-hidden />
+          <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn de Jérémy Haddad" className="hidden hover:text-bleu sm:block">
+            <Linkedin size={17} aria-hidden />
           </a>
-          <Clock />
         </div>
       </div>
     </nav>
@@ -184,7 +166,7 @@ function MenuLink({ href, icon, children }: { href: string; icon: React.ReactNod
     <li>
       <Link
         href={href}
-        className="flex items-center gap-3 px-3 py-2 hover:bg-titre hover:text-white focus-visible:bg-titre focus-visible:text-white focus-visible:outline-none"
+        className="flex items-center gap-3 px-3 py-2 hover:bg-jaune focus-visible:bg-jaune focus-visible:outline-none"
       >
         {icon}
         {children}
@@ -193,7 +175,7 @@ function MenuLink({ href, icon, children }: { href: string; icon: React.ReactNod
   );
 }
 
-/** Petite tête d'Ati en pixel, logo du bouton Démarrer */
+/** Petite tête d'Ati, logo du bouton Menu */
 function AtiGlyph() {
   return (
     <svg width="18" height="18" viewBox="0 0 9 9" shapeRendering="crispEdges" aria-hidden="true">

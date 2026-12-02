@@ -1,27 +1,34 @@
 @import "tailwindcss";
 
-/* Grand écran avec souris : le bureau aux fenêtres déplaçables */
+/* Grand écran avec souris : les cases de BD se déplacent */
 @custom-variant deskp (@media (min-width: 1024px) and (pointer: fine));
 
-/* ───────── CouscousOS : tokens ───────── */
+/* ───────── CouscousComics : tokens ─────────
+   Pop art imprimé : encre noire, papier blanc, trois couleurs primaires de BD,
+   un rose chewing-gum pour le côté WTF, et des points Ben-Day. */
 @theme {
-  --color-canvas: #e9e9e6;
-  --color-dot: #cfcfca;
+  --color-canvas: #ffffff;
+  --color-dot: #cddcff;
   --color-ink: #000000;
   --color-paper: #ffffff;
-  --color-chrome: #c4c4c0;
-  --color-chrome-dark: #808080;
-  --color-ati: #e9821c;
-  --color-casque: #a36ba6;
-  --color-titre: #1f2fc8;
+  --color-jaune: #ffe01b;
+  --color-rouge: #ff3b2f;
+  --color-bleu: #1e6bff;
+  --color-rose: #ff5cc8;
   --color-viewport: #2b2b2b;
-  --color-muted: #4a4a48;
+  --color-muted: #3b3b3b;
 
-  --font-pixel: var(--font-silkscreen), ui-monospace, monospace;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  /* anciens noms, gardés pour les composants existants */
+  --color-chrome: #ffe01b;
+  --color-chrome-dark: #000000;
+  --color-ati: #ff3b2f;
+  --color-casque: #ff5cc8;
+  --color-titre: #1e6bff;
 
-  --taskbar-h: 3.25rem;
+  --font-display: var(--font-luckiest), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+
+  --taskbar-h: 4.25rem;
 }
 
 html {
@@ -30,8 +37,8 @@ html {
 
 body {
   background-color: var(--color-canvas);
-  background-image: radial-gradient(var(--color-dot) 1px, transparent 1.3px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(var(--color-dot) 1.6px, transparent 1.9px);
+  background-size: 16px 16px;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -42,89 +49,116 @@ body {
 }
 
 ::selection {
-  background: var(--color-casque);
-  color: #fff;
+  background: var(--color-rose);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-titre);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-bleu);
+  outline-offset: 3px;
 }
 
 /* ───────── Typographie ───────── */
-.pixel {
-  font-family: var(--font-pixel);
-  letter-spacing: 0.01em;
+/* Titres façon couverture de comics : capitales grasses et rebondies */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
   line-height: 1;
-  -webkit-font-smoothing: none;
+}
+h1.display,
+h2.display {
+  text-shadow: 0.055em 0.055em 0 var(--color-rose);
 }
 
-/* La lettrine calligraphiée de l'ancien portfolio : une initiale script + le reste en pixel */
+/* Titre « couverture » : lettres jaunes cernées d'encre, ombre noire puis bleue */
+.pop-title {
+  font-family: var(--font-display);
+  color: var(--color-jaune);
+  -webkit-text-stroke: 0.075em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.06em 0.06em 0 var(--color-ink),
+    0.12em 0.12em 0 var(--color-bleu);
+  letter-spacing: 0.02em;
+}
+
+/* Initiale en rouge pétard */
 .lettrine {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.55em;
-  line-height: 0.5;
+  color: var(--color-rouge);
+  -webkit-text-stroke: 0.06em var(--color-ink);
+  paint-order: stroke fill;
+  display: inline-block;
+  transform: rotate(-6deg) translateY(-0.03em);
+  margin-right: 0.02em;
+}
+
+/* Grande phrase (citations, accroches) */
+.punch {
+  font-family: var(--font-sans);
+  font-weight: 800;
   letter-spacing: -0.02em;
-  margin-right: -0.04em;
-  position: relative;
-  top: 0.06em;
 }
 
 .prose-art p + p {
   margin-top: 1em;
 }
 
-/* ───────── Fenêtres ───────── */
+/* ───────── Cases de BD ───────── */
 .win {
   background: var(--color-paper);
-  border: 2px solid var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 14px;
   box-shadow: 6px 6px 0 var(--color-ink);
+  overflow: hidden;
 }
 
+/* Bandeau de légende jaune, comme les cartouches de narration */
 .win-bar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 1.875rem;
-  padding: 0 0.375rem 0 0.625rem;
-  background: var(--color-chrome);
-  border-bottom: 2px solid var(--color-ink);
-  font-family: var(--font-pixel);
-  font-size: 0.6875rem;
+  min-height: 2rem;
+  padding: 0 0.5rem 0 0.75rem;
+  background: var(--color-jaune);
+  border-bottom: 3px solid var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.8125rem;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
 }
 
 .win-bar[data-active="true"] {
-  background: var(--color-titre);
-  color: #fff;
+  background: var(--color-rose);
+  color: var(--color-ink);
 }
 
-/* Bouton biseauté façon Windows 95 */
+/* Bouton autocollant */
 .bevel {
-  background: var(--color-chrome);
-  border: 2px solid;
-  border-color: #fff var(--color-ink) var(--color-ink) #fff;
-  box-shadow: inset -2px -2px 0 var(--color-chrome-dark);
-  font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  background: var(--color-paper);
+  border: 2.5px solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
   line-height: 1;
   cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
 }
-
+.bevel:hover {
+  transform: translate(-1px, -1px) rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
 .bevel:active,
 .bevel[aria-pressed="true"],
 .bevel[aria-current="page"],
 .bevel[aria-expanded="true"] {
-  border-color: var(--color-ink) #fff #fff var(--color-ink);
-  box-shadow: inset 2px 2px 0 var(--color-chrome-dark);
-  background-image: linear-gradient(45deg, #d4d4d0 25%, transparent 25%, transparent 75%, #d4d4d0 75%),
-    linear-gradient(45deg, #d4d4d0 25%, transparent 25%, transparent 75%, #d4d4d0 75%);
-  background-size: 4px 4px;
-  background-position: 0 0, 2px 2px;
+  background: var(--color-jaune);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
 }
 
 .stage-dark {
@@ -139,38 +173,158 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.15rem;
-  border: 2px solid var(--color-ink);
-  background: var(--color-ati);
+  padding: 0.95rem 1.4rem 0.8rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-jaune);
   color: var(--color-ink);
-  font-family: var(--font-pixel);
-  font-size: 0.8125rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
   line-height: 1;
-  box-shadow: 4px 4px 0 var(--color-ink);
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  box-shadow: 5px 5px 0 var(--color-ink);
+  transform: rotate(-1.5deg);
+  transition: transform 140ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 140ms ease, background-color 140ms ease;
 }
 .cta:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--color-ink);
+  transform: translate(-2px, -3px) rotate(1.5deg) scale(1.04);
+  box-shadow: 7px 8px 0 var(--color-ink);
+  background: var(--color-rose);
 }
 .cta:active {
-  transform: translate(4px, 4px);
+  transform: translate(4px, 4px) rotate(0deg);
   box-shadow: 0 0 0 var(--color-ink);
 }
 .cta-ghost {
   background: var(--color-paper);
+  transform: rotate(1.5deg);
 }
 
-/* Lien souligné « sélection Paint » */
+/* Lien surligné au feutre jaune */
 .link {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 .link:hover {
-  background: var(--color-casque);
-  color: #fff;
+  background: var(--color-jaune);
+  color: var(--color-ink);
   text-decoration: none;
+  box-shadow: 0 0 0 2px var(--color-jaune);
+}
+
+/* Bulle de BD */
+.bubble {
+  position: relative;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  border-radius: 2rem;
+  box-shadow: 6px 6px 0 var(--color-ink);
+  padding: 1.1rem 1.4rem;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 2.5rem;
+  bottom: -1.05rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--color-paper);
+  border-right: 3px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+  transform: skewX(-25deg) rotate(45deg);
+}
+
+/* Fonds imprimés */
+.halftone-jaune {
+  background-color: var(--color-jaune);
+  background-image: radial-gradient(#ffb800 2px, transparent 2.4px);
+  background-size: 14px 14px;
+}
+.halftone-rose {
+  background-color: #ffd1f0;
+  background-image: radial-gradient(var(--color-rose) 2.2px, transparent 2.6px);
+  background-size: 15px 15px;
+}
+.rayons {
+  background: repeating-conic-gradient(from 0deg at 50% 55%, var(--color-jaune) 0deg 7deg, #fff3a6 7deg 14deg);
+}
+
+/* Onomatopée en étoile */
+.burst {
+  clip-path: polygon(
+    50% 0%, 61% 19%, 82% 9%, 79% 31%, 100% 35%, 84% 52%, 98% 70%, 76% 71%,
+    74% 94%, 57% 80%, 44% 100%, 37% 79%, 16% 90%, 19% 68%, 0% 62%, 16% 47%,
+    4% 27%, 25% 27%, 26% 5%, 41% 18%
+  );
+}
+
+/* ───────── Ambiances (bouton du menu) ─────────
+   « clair » : imprimé pastel. « fonce » : BD de nuit, la page devient sombre mais
+   les cases, bulles et boutons restent du papier blanc à l'encre noire. */
+html[data-theme="clair"] {
+  --color-dot: #e6edff;
+}
+html[data-theme="clair"] .rayons {
+  background: repeating-conic-gradient(from 0deg at 50% 55%, #fff3a3 0deg 7deg, #fffbe3 7deg 14deg);
+}
+html[data-theme="clair"] .halftone-rose {
+  background-color: #fff0fa;
+  background-image: radial-gradient(#ffb8e8 2.2px, transparent 2.6px);
+}
+html[data-theme="clair"] .halftone-jaune {
+  background-color: #fff6b0;
+  background-image: radial-gradient(#ffe066 2px, transparent 2.4px);
+}
+
+html[data-theme="fonce"] {
+  --color-canvas: #16132a;
+  --color-dot: #2c2752;
+  --color-muted: #cbc5e8;
+  color-scheme: dark;
+}
+html[data-theme="fonce"] body {
+  color: #f7f3ff;
+}
+html[data-theme="fonce"] .rayons {
+  background: repeating-conic-gradient(from 0deg at 50% 55%, #261f4a 0deg 7deg, #1b1736 7deg 14deg);
+}
+html[data-theme="fonce"] .halftone-rose {
+  background-color: #2b1439;
+  background-image: radial-gradient(#6e2465 2.2px, transparent 2.6px);
+}
+html[data-theme="fonce"] .halftone-jaune {
+  background-color: #2a2410;
+  background-image: radial-gradient(#5c4c12 2px, transparent 2.4px);
+}
+html[data-theme="fonce"] :is(.win, .bubble, .bevel, .cta, .burst, .taskbar, [class*="bg-paper"], [class*="bg-jaune"], [class*="bg-rose"]) {
+  color: var(--color-ink);
+}
+html[data-theme="fonce"] :is(.win, .bubble, [class*="bg-paper"]) .text-muted {
+  color: #3b3b3b;
+}
+html[data-theme="fonce"] footer :is(.border-ink, [class*="border-ink"]) {
+  border-color: #4a4378;
+}
+
+/* Screamer : neige de télévision qui grésille */
+@keyframes tv-static {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(1%, 3%); }
+}
+
+/* JoJo : les couleurs du dessin tournent lentement, comme dans l'anime */
+@keyframes jojo-hue {
+  from { filter: hue-rotate(0deg) saturate(1.3); }
+  to { filter: hue-rotate(360deg) saturate(1.3); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }
 
 /* ───────── View transitions (React <ViewTransition>) ───────── */
@@ -205,7 +359,7 @@ body {
   }
 }
 
-/* La barre des tâches ne participe pas au fondu de page */
+/* La barre de navigation ne participe pas au fondu de page */
 .taskbar {
   view-transition-name: taskbar;
 }
@@ -230,6 +384,6 @@ body {
 
 /* Note de musique qui sautille quand la musique joue */
 @keyframes bob {
-  from { transform: translateY(1px) rotate(-6deg); }
-  to { transform: translateY(-2px) rotate(6deg); }
+  from { transform: translateY(1px) rotate(-8deg); }
+  to { transform: translateY(-3px) rotate(8deg); }
 }

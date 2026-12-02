@@ -3,7 +3,8 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { Instagram, Linkedin } from "@/components/BrandIcons";
 import { ContactForm, CopyEmail } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { ArtImage, PageTitle, Win } from "@/components/ui";
+import { AtiEgg } from "@/components/AtiEgg";
+import { PageTitle, Win } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function ContactPage() {
     <>
       <div className="mx-auto max-w-[1600px] px-4 pt-14 md:px-8 md:pt-20">
         <PageTitle text="Contact" />
-        <p className="mt-6 max-w-[52ch] font-serif text-[clamp(1.5rem,2.6vw,2.2rem)] italic leading-tight">
+        <p className="mt-6 max-w-[52ch] punch text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight">
           Un studio, un projet de personnage, une figurine à fabriquer : écrivez-moi.
         </p>
 
@@ -62,9 +63,7 @@ export default function ContactPage() {
                 </li>
               </ul>
             </Win>
-            <Win title="ati_emblem.png" bodyClassName="stage-paper" className="mx-auto max-w-[17rem] rotate-3">
-              <ArtImage slug="ati" id="emblem" alt="Emblème d'Ati, le chien robot" sizes="272px" className="block h-auto w-full" />
-            </Win>
+            <AtiEgg phone={site.phoneHref} />
           </div>
         </div>
       </div>

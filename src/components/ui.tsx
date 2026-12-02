@@ -33,7 +33,7 @@ export function ArtImage({ slug, id, alt, sizes = "100vw", priority, className, 
   );
 }
 
-/** Cadre de fenêtre CouscousOS. La barre de titre est décorative (aucun faux bouton). */
+/** Case de BD avec son cartouche de légende (décoratif, aucun faux bouton). */
 export function Win({
   title,
   meta,
@@ -60,11 +60,11 @@ export function Win({
   );
 }
 
-/** Titre de page : initiale calligraphiée + pixel, la signature de l'ancien portfolio. */
+/** Titre de page façon couverture de comics : lettres jaunes cernées d'encre, initiale rouge. */
 export function PageTitle({ text, className = "" }: { text: string; className?: string }) {
   const [first, ...rest] = Array.from(text);
   return (
-    <h1 className={`pixel text-[clamp(2.6rem,8vw,6.5rem)] leading-[0.95] ${className}`}>
+    <h1 className={`pop-title text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] ${className}`}>
       <span aria-hidden="true">
         <span className="lettrine">{first}</span>
         {rest.join("")}

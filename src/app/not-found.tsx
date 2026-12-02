@@ -10,8 +10,8 @@ export default function NotFound() {
         </div>
         <p>Cette page n&apos;existe pas ou a été déplacée. Ati a dû la mâchouiller.</p>
       </Win>
-      <h1 className="pixel mt-12 text-[clamp(5rem,20vw,11rem)] leading-none">404</h1>
-      <p className="pixel mt-2 text-sm">Not found</p>
+      <h1 className="display mt-12 text-[clamp(5rem,20vw,11rem)] leading-none">404</h1>
+      <p className="display mt-2 text-sm">Not found</p>
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Link href="/" className="cta">
           Retour à l&apos;accueil

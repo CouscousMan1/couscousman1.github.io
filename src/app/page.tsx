@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { HeroDesktop } from "@/components/HeroDesktop";
+import { HeroDesktop, type HeroWork } from "@/components/HeroDesktop";
 import { CategoryIndex } from "@/components/CategoryIndex";
 import { Footer } from "@/components/Footer";
 import { ArtImage, Win } from "@/components/ui";
 import { categories, getProject, home, projects, projectsIn, type Project } from "@/data/projects";
+import { img } from "@/lib/images";
 
 /**
  * Mise en page éditoriale de la sélection : tailles et décalages volontairement différents.
@@ -19,12 +20,12 @@ const layout: { span: string; offset?: string }[] = [
   { span: "md:col-span-4 md:col-start-9", offset: "md:mt-32" },
 ];
 
-function Feature({ project, span, offset = "", priority }: { project: Project; span: string; offset?: string; priority?: boolean }) {
+function Feature({ project, span, offset = "", priority, tilt }: { project: Project; span: string; offset?: string; priority?: boolean; tilt: string }) {
   return (
     <li className={`${span} ${offset}`}>
       <Link href={`/projets/${project.slug}/`} className="group block">
-        <div className="win transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[8px_8px_0_var(--color-ink)]">
-          <div className="win-bar group-hover:bg-titre group-hover:text-white">
+        <div className={`win ${tilt} transition-transform duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:rotate-0 group-hover:scale-[1.015] group-hover:shadow-[9px_9px_0_var(--color-ink)]`}>
+          <div className="win-bar group-hover:bg-rose">
             <span className="truncate">{project.file}</span>
           </div>
           <div className={project.coverStage === "dark" ? "stage-dark" : "stage-paper"}>
@@ -41,7 +42,7 @@ function Feature({ project, span, offset = "", priority }: { project: Project; s
           </div>
         </div>
         <p className="mt-4 text-sm text-muted">{project.kind}</p>
-        <h3 className="pixel mt-1.5 text-xl leading-tight md:text-2xl">{project.title}</h3>
+        <h3 className="display mt-1.5 text-xl leading-tight md:text-2xl">{project.title}</h3>
         <p className="mt-2 max-w-[52ch] text-muted">{project.summary}</p>
       </Link>
     </li>
@@ -56,17 +57,23 @@ export default function Home() {
     return first ? [{ ...c, count: list.length, preview: { slug: first.slug, shot: first.cover, stage: first.coverStage } }] : [];
   });
 
+  // Les cases de l'accueil piochent au hasard parmi les images principales des projets.
+  const heroPool: HeroWork[] = projects.map((p) => {
+    const i = img(p.slug, p.cover.id);
+    return { slug: p.slug, id: p.cover.id, alt: p.cover.alt, caption: p.title, stage: p.coverStage, ratio: i.h / i.w };
+  });
+
   return (
     <>
-      <HeroDesktop tagline={home.tagline} intro={home.intro} />
+      <HeroDesktop tagline={home.tagline} intro={home.intro} pool={heroPool} />
 
       {/* Sélection */}
       <section aria-labelledby="selection" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
         <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-          <h2 id="selection" className="pixel text-[clamp(2rem,5vw,3.75rem)] leading-none">
+          <h2 id="selection" className="display text-[clamp(2rem,5vw,3.75rem)] leading-none">
             <span className="lettrine">S</span>élection
           </h2>
-          <Link href="/projets/" className="link pixel text-sm">
+          <Link href="/projets/" className="link display text-sm">
             Les {projects.length} projets
           </Link>
         </div>
@@ -74,19 +81,19 @@ export default function Home() {
           {home.selection.map((slug, n) => {
             const p = getProject(slug)!;
             const l = layout[n % layout.length];
-            return <Feature key={slug} project={p} span={l.span} offset={l.offset} priority={n === 0} />;
+            return <Feature key={slug} project={p} span={l.span} offset={l.offset} priority={n === 0} tilt={n % 2 ? "rotate-[1.2deg]" : "-rotate-[0.8deg]"} />;
           })}
         </ul>
       </section>
 
       {/* L'atelier : la chaîne complète, sur un même personnage */}
-      <section aria-labelledby="atelier" className="mt-32 border-y-2 border-ink bg-paper md:mt-44">
+      <section aria-labelledby="atelier" className="halftone-rose mt-32 border-y-3 border-ink md:mt-44">
         <div className="mx-auto max-w-[1600px] px-4 py-20 md:px-8 md:py-28">
           <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-16">
-            <h2 id="atelier" className="pixel text-[clamp(2rem,5vw,3.75rem)] leading-[0.95]">
+            <h2 id="atelier" className="display text-[clamp(2rem,5vw,3.75rem)] leading-[0.95] [text-shadow:0.055em_0.055em_0_var(--color-jaune)]">
               Un personnage, trois états
             </h2>
-            <p className="max-w-[58ch] self-end text-lg text-muted">
+            <p className="bubble max-w-[58ch] self-end rotate-1 text-lg">
               Ce qui relie mes projets : je ne m&apos;arrête pas à l&apos;écran. Le Bonhomme Fluo est né en logo, a pris
               du volume en sculpt, puis a été imprimé en pièces, apprêté et peint à la main.
             </p>
@@ -107,7 +114,7 @@ export default function Home() {
                     className="mx-auto block aspect-[4/3] h-auto w-full object-contain"
                   />
                 </Win>
-                <h3 className="pixel mt-5 text-lg">
+                <h3 className="display mt-5 text-lg">
                   {n + 1}. {s.title}
                 </h3>
                 <p className="mt-1 text-muted">{s.text}</p>
@@ -122,7 +129,7 @@ export default function Home() {
 
       {/* Disciplines */}
       <section aria-labelledby="disciplines" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
-        <h2 id="disciplines" className="pixel mb-10 text-[clamp(2rem,5vw,3.75rem)] leading-none">
+        <h2 id="disciplines" className="display mb-10 text-[clamp(2rem,5vw,3.75rem)] leading-none">
           <span className="lettrine">D</span>isciplines
         </h2>
         <CategoryIndex rows={rows} />
@@ -135,7 +142,7 @@ export default function Home() {
             <ArtImage slug="couscousman" id="avatar" alt="Avatar CouscousMan, mon alter ego dessiné" sizes="288px" className="block h-auto w-full" />
           </Win>
           <div>
-            <h2 id="bref" className="font-serif text-[clamp(2rem,4vw,3.25rem)] italic leading-[1.05]">
+            <h2 id="bref" className="punch text-[clamp(2rem,4vw,3.25rem)] leading-[1.05]">
               {home.teaserTitle}
             </h2>
             <p className="mt-6 max-w-[60ch] text-lg text-muted">{home.teaserText}</p>

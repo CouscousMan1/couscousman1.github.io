@@ -63,7 +63,7 @@ function GallerySection({ slug, section, onOpen }: { slug: string; section: Sect
   return (
     <section className="mt-20 md:mt-28" aria-labelledby={`s-${slug}-${section.title}`}>
       <div className="mb-6 grid gap-3 md:grid-cols-[minmax(0,18rem)_minmax(0,42rem)] md:gap-10">
-        <h2 id={`s-${slug}-${section.title}`} className="pixel text-xl leading-tight md:text-2xl">
+        <h2 id={`s-${slug}-${section.title}`} className="display text-xl leading-tight md:text-2xl">
           {section.title}
         </h2>
         {section.text && <p className="max-w-[62ch] text-muted">{section.text}</p>}
@@ -132,7 +132,7 @@ function ZoomButton({
       {children}
       <span
         aria-hidden="true"
-        className="pixel pointer-events-none absolute right-2 top-2 flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-1 text-[0.625rem] text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="display pointer-events-none absolute right-2 top-2 flex items-center gap-1.5 border-2 border-ink bg-paper px-2 py-1 text-[0.625rem] text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
       >
         <Maximize2 size={12} /> Plein écran
       </span>
