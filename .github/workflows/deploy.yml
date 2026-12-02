@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://couscousman.github.io
+          NEXT_PUBLIC_SITE_URL: https://couscousman1.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

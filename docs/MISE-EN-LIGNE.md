@@ -1,8 +1,8 @@
 # Le portfolio en ligne et comment le modifier
 
-- **Site** : <https://couscousman.github.io/>
-- **Administration** : <https://couscousman.github.io/admin/>
-- **Fichiers du site** : <https://github.com/CousCousMan/couscousman.github.io>
+- **Site** : <https://couscousman1.github.io/>
+- **Administration** : <https://couscousman1.github.io/admin/>
+- **Fichiers du site** : <https://github.com/CouscousMan1/couscousman1.github.io>
 
 Le site est hébergé gratuitement par **GitHub Pages**, sur ton compte GitHub. Il ne dépend ni de
 Claude ni de ton ordinateur : tant que ton compte GitHub existe, le site et son adresse restent.
@@ -17,7 +17,7 @@ L'administration a besoin d'une clé (un « jeton ») pour enregistrer sur GitHu
 
 1. Va sur <https://github.com/settings/personal-access-tokens/new>.
 2. **Token name** : `admin portfolio`. **Expiration** : 1 an maximum (note la date pour la renouveler).
-3. **Repository access** : *Only select repositories* → `couscousman.github.io`.
+3. **Repository access** : *Only select repositories* → `couscousman1.github.io`.
 4. **Permissions** → **Repository permissions** → **Contents** : *Read and write*.
 5. **Generate token**, puis copie la clé (elle commence par `github_pat_`).
    Garde-la pour toi, comme un mot de passe : qui l'a peut modifier ton site.
@@ -26,7 +26,7 @@ Quand la clé expire, le site reste en ligne : seule l'administration demande un
 
 ## 2. Modifier le site
 
-1. Ouvre <https://couscousman.github.io/admin/>.
+1. Ouvre <https://couscousman1.github.io/admin/>.
 2. **Se connecter avec un jeton d'accès**, colle la clé. Le navigateur s'en souvient ensuite.
 3. Deux rubriques :
    - **Projets** : chaque œuvre, avec ses textes, logiciels, images et vidéos.
@@ -67,13 +67,13 @@ affiche une croix rouge ; clique dessus, la cause est écrite en français sous
 
 Pour une adresse comme `couscousart.fr` (environ 10 €/an chez un registraire) : dépôt GitHub →
 **Settings › Pages › Custom domain**, puis suis les indications DNS de GitHub. Remplace ensuite
-`https://couscousman.github.io` par ta nouvelle adresse dans `.github/workflows/deploy.yml`
+`https://couscousman1.github.io` par ta nouvelle adresse dans `.github/workflows/deploy.yml`
 (ligne `NEXT_PUBLIC_SITE_URL`), pour le référencement Google.
 
 ## Modifier sur ton ordinateur (facultatif)
 
 Avec Node.js installé (<https://nodejs.org>, version LTS) et le dépôt récupéré avec GitHub Desktop
-(**File › Clone repository** → `couscousman.github.io`), dans ce dossier :
+(**File › Clone repository** → `couscousman1.github.io`), dans ce dossier :
 
 ```
 npm install

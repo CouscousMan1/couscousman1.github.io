@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: CousCousMan/couscousman.github.io
+  repo: CouscousMan1/couscousman1.github.io
   branch: main
   auth_methods: [token]
   commit_messages:
