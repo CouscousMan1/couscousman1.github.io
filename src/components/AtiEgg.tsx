@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -11,15 +11,64 @@ import { ArtImage, Win } from "@/components/ui";
 
 const CLICKS = 3;
 
+/** Petit gémissement de chien triste : deux plaintes qui descendent. */
+function whimper() {
+  const Ctx = window.AudioContext;
+  if (!Ctx) return;
+  const ctx = new Ctx();
+  [0, 0.55].forEach((d, i) => {
+    const t = ctx.currentTime + 0.02 + d;
+    const o = ctx.createOscillator();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(i ? 980 : 1100, t);
+    o.frequency.exponentialRampToValueAtTime(i ? 520 : 640, t + 0.45);
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 9;
+    const depth = ctx.createGain();
+    depth.gain.value = 25;
+    lfo.connect(depth).connect(o.frequency);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.14, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+    o.connect(g).connect(ctx.destination);
+    for (const x of [o, lfo]) {
+      x.start(t);
+      x.stop(t + 0.5);
+    }
+  });
+  setTimeout(() => void ctx.close(), 1400);
+}
+
 /**
  * Easter egg : trois clics sur l'emblème d'Ati et il aboie un lien WhatsApp.
+ * Si on ferme la bulle sans être allé sur WhatsApp, Ati est triste.
  * Rien ne l'annonce à l'écran ; au clavier, l'emblème est un bouton comme un autre.
  */
 export function AtiEgg({ phone }: { phone: string }) {
   const [clicks, setClicks] = useState(0);
+  const [sad, setSad] = useState(false);
+  const wrote = useRef(false);
+  const sadTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(sadTimer.current), []);
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const reduce = useReducedMotion();
+  const close = () => {
+    if (wrote.current) {
+      setClicks(0);
+      return;
+    }
+    // Parti sans écrire : Ati est triste un moment, puis la bulle se ferme.
+    setSad(true);
+    whimper();
+    clearTimeout(sadTimer.current);
+    sadTimer.current = setTimeout(() => {
+      setSad(false);
+      setClicks(0);
+    }, 3200);
+  };
   const pet = () => {
+    if (sad) return;
     setClicks((c) => Math.min(c + 1, CLICKS));
     if (!reduce && scope.current)
       animate(
@@ -64,30 +113,47 @@ export function AtiEgg({ phone }: { phone: string }) {
               transition={{ type: "spring", stiffness: 420, damping: 15 }}
               className="bubble text-center"
             >
-              <p className="display text-[1.6rem]">Wouf wouf !</p>
-              <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
-                Tu m&apos;as trouvé. Écris à Jérémy directement :
-              </p>
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="cta mt-3 !bg-[#25d366] text-[0.95rem]"
-              >
-                WhatsApp
-              </a>
-              <button
-                type="button"
-                onClick={() => setClicks(0)}
-                className="mt-3 block w-full text-xs underline"
-              >
-                Fermer
-              </button>
+              {sad ? (
+                <div role="status">
+                  <p className="display text-[1.6rem]">Snif… Ouin…</p>
+                  <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
+                    Tu pars sans m&apos;écrire ? Je suis tout triste… Ati va bouder dans son panier.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <p className="display text-[1.6rem]">WOUF WOUF !</p>
+                  <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
+                    Bravo, tu m&apos;as trouvé ! Tellement un bon toutou à sa maman. Du coup, tu peux m&apos;écrire sur
+                    WhatsApp directement.
+                  </p>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => (wrote.current = true)}
+                    className="cta mt-3 !bg-[#25d366] text-[0.95rem]"
+                  >
+                    WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={close}
+                    className="mt-3 block w-full text-xs underline"
+                  >
+                    Fermer
+                  </button>
+                </>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-      <div ref={scope} style={{ transform: "rotate(3deg)" }}>
+      <div
+        ref={scope}
+        style={{ transform: "rotate(3deg)" }}
+        className={`transition-[filter] duration-500 ${sad ? "[filter:grayscale(1)_brightness(0.9)]" : ""}`}
+      >
         <Win title="ati_emblem.png" bodyClassName="stage-paper">
           <button
             type="button"

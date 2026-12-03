@@ -1223,7 +1223,31 @@ function couscousStep(ctx: BaseAudioContext, bus: Bus, i: number, t: number) {
   }
 }
 
-// ───────── Bonhomme Fluo (électro acide, tête de planète) ─────────
+/** Sirène d'ambulance française « pin-pon » : deux notes qui alternent. */
+function siren(ctx: BaseAudioContext, bus: Bus, t: number, dur: number) {
+  const o = ctx.createOscillator();
+  o.type = "square";
+  for (let k = 0; k * 0.42 < dur; k++) o.frequency.setValueAtTime(k % 2 ? 516 : 420, t + k * 0.42);
+  const lp = ctx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 1800;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.035, t + 0.05);
+  g.gain.setValueAtTime(0.035, t + dur - 0.1);
+  g.gain.linearRampToValueAtTime(0, t + dur);
+  o.connect(lp).connect(g).connect(bus.left);
+  g.connect(bus.echo);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+
+/** Chant des cigales de Provence : salves de bruit aigu qui crépitent. */
+function cicada(ctx: BaseAudioContext, bus: Bus, t: number, seed: number) {
+  for (let k = 0; k < 6; k++) noiseHit(ctx, bus.wide, bus, t + k * 0.028, "bandpass", 5200 + 600 * rnd(seed + k), 9, 0.05, 0.018, seed + k * 0.07);
+}
+
+// ───────── Bonhomme Fluo (électro acide de l'infirmier marseillais à tête de planète) ─────────
 const FLUO_ROOT = [45, 45, 45, 45, 41, 41, 43, 43]; // La, Fa, Sol
 const FLUO_LINE: [step: number, interval: number, len: number, accent: boolean][] = [
   [0, 0, 1, true], [1, 0, 1, false], [2, 12, 1, false], [3, 0, 1, true], [5, 10, 1, false], [6, 12, 2, true],
@@ -1243,6 +1267,9 @@ function fluoStep(ctx: BaseAudioContext, bus: Bus, i: number, t: number) {
   for (const [st, iv, len, acc] of FLUO_LINE) if (st === s) acid(ctx, bus, root + iv, t, len, cutoff, acc);
   if (second && s === 0) pad(ctx, bus, [root + 24, root + 27, root + 31, root + 34], t, S16 * 15.5, 0.018);
   if (s === 14 && b16 % 4 === 3) zap(ctx, bus, t);
+  // l'ambulance passe toutes les 8 mesures ; les cigales chantent au second passage
+  if (s === 0 && b16 % 8 === 4) siren(ctx, bus, t, S16 * 30);
+  if (second && s % 4 === 1) cicada(ctx, bus, t, i * 0.37);
   if (second && s % 3 === 0) chip(ctx, root + 36 + [0, 7, 12, 15][(i / 3) % 4 | 0], t, S16 * 0.8, 0.025, "square", bus.wide);
 }
 
@@ -1360,7 +1387,7 @@ export const STATIONS: Station[] = [
   { id: "ati", name: "Ati Robot", style: "Robot-funk : basse qui claque, synthé 8-bit et des « wouf » de chien robot.", bpm: 108, bars: 16, swing: 0.08, gain: 2.15, step: atiStep },
   { id: "detective", name: "The Detective", style: "Jazz noir de New York 1948 : contrebasse, balais et trompette bouchée.", bpm: 48, bars: 8, swing: 0.33, gain: 4.5, step: noirStep },
   { id: "couscousman", name: "CouscousMan", style: "Fanfare de super-héros aux couleurs orientales : cuivres et darbouka.", bpm: 126, bars: 16, swing: 0, gain: 1.85, step: couscousStep },
-  { id: "fluo", name: "Bonhomme Fluo", style: "Électro acide venue de l'espace, pour une mascotte à tête de planète.", bpm: 128, bars: 16, swing: 0, gain: 1.55, step: fluoStep },
+  { id: "fluo", name: "Bonhomme Fluo", style: "Électro acide, cigales et sirène « pin-pon » : l'infirmier marseillais à tête de planète.", bpm: 128, bars: 16, swing: 0, gain: 1.55, step: fluoStep },
   { id: "erhyos", name: "La forêt d'Erhyos", style: "Médiéval : luth, flûte à bec, tambourin et bourdon.", bpm: 100, bars: 16, swing: 0, gain: 3, step: medievalStep },
   { id: "pipo", name: "La chèvre de Pipo", style: "Dessin animé : polka au xylophone, course-poursuite et « bêêê ».", bpm: 140, bars: 16, swing: 0, gain: 1.6, step: pipoStep },
 ];

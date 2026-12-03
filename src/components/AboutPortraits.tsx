@@ -138,6 +138,31 @@ const SLICES = [
   { top: 63, h: 9, x: [0, 38, -44, 12, 0, 0] },
 ];
 
+/** Centre des verres des lunettes sur l'autoportrait (en % de l'image) : les yeux rouges s'y allument. */
+const EYES = [
+  { x: 36.8, y: 45.3 },
+  { x: 63.4, y: 45.3 },
+];
+
+/** Fissures de l'écran, depuis le point d'impact. */
+const CRACKS = [
+  "M64 30 L72 18 L76 8 L80 0",
+  "M64 30 L78 27 L90 31 L100 29",
+  "M64 30 L70 42 L79 55 L84 70 L88 100",
+  "M64 30 L55 38 L47 52 L40 60 L30 78",
+  "M64 30 L57 22 L50 14 L44 0",
+  "M64 30 L60 34 L52 33 L38 36 L26 33 L0 40",
+  "M60 26 L67 25 L69 32 L63 35 L58 31 Z",
+  "M56 21 L71 20 L74 35 L62 40 L53 34 Z",
+];
+
+/** Trois coups de griffes en travers de l'écran. */
+const CLAWS = [
+  { top: 30, left: 8 },
+  { top: 40, left: 12 },
+  { top: 50, left: 16 },
+];
+
 const GLITCH = (r: number, c: number) =>
   `contrast(1.5) saturate(1.5) brightness(0.95) drop-shadow(${r}px 0 0 rgba(255,0,0,0.8)) drop-shadow(${c}px 0 0 rgba(0,255,255,0.7))`;
 
@@ -149,7 +174,7 @@ const GLITCH = (r: number, c: number) =>
  */
 function Screamer({ src, reduce, onClose }: { src: string; reduce: boolean; onClose: () => void }) {
   const at = reduce ? 0 : SLAM;
-  const face = "relative max-h-[95vh] w-auto max-w-[95vw] object-contain";
+  const face = "block max-h-[70vh] w-auto max-w-[84vw] object-contain";
   return (
     <motion.div
       role="presentation"
@@ -201,15 +226,14 @@ function Screamer({ src, reduce, onClose }: { src: string; reduce: boolean; onCl
       {/* Le visage : surgit, tremble, se dédouble en rouge et cyan, puis avance lentement vers toi */}
       <motion.div
         className="relative"
-        style={{ transformOrigin: "50% 38%" }}
         initial={reduce ? false : { scale: 0.05, opacity: 0 }}
-        animate={reduce ? { scale: 1 } : { scale: [0.05, 1.3, 1.15, 1.45], opacity: [0, 1, 1, 1], rotate: [-10, 5, -3, 0] }}
+        animate={reduce ? { scale: 1 } : { scale: [0.05, 1.12, 1, 1.1], opacity: [0, 1, 1, 1], rotate: [-10, 4, -2, 0] }}
         transition={{ duration: 2.1, delay: at, times: [0, 0.12, 0.25, 1], ease: "easeOut" }}
       >
         <motion.img
           src={src}
           alt=""
-          className={face}
+          className={`${face} relative`}
           style={{ filter: GLITCH(0, 0) }}
           animate={
             reduce
@@ -229,12 +253,40 @@ function Screamer({ src, reduce, onClose }: { src: string; reduce: boolean; onCl
               src={src}
               alt=""
               aria-hidden="true"
-              className={`${face} absolute inset-0 h-full`}
+              className={`${face} absolute inset-0 h-full w-full`}
               style={{ clipPath: `inset(${s.top}% 0 ${100 - s.top - s.h}% 0)`, filter: "contrast(1.6) saturate(1.6) hue-rotate(-20deg)" }}
               initial={{ opacity: 0 }}
               animate={{ x: s.x, opacity: [0, 1, 1, 1, 1, 0] }}
               transition={{ duration: 0.7, delay: at + 0.08 + i * 0.12, ease: "linear" }}
             />
+          ))}
+        {!reduce &&
+          EYES.map((e, i) => (
+            <span key={i} aria-hidden="true" className="contents">
+              {/* Larme de sang qui coule du verre */}
+              <motion.span
+                className="pointer-events-none absolute block w-[1.3%] origin-top rounded-b-full bg-[linear-gradient(#c00000,#5a0000)]"
+                style={{ left: `${e.x - 0.6 + (i ? 2.5 : -2.5)}%`, top: `${e.y + 6}%`, height: "24%" }}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ duration: 1.5, delay: at + 0.55 + i * 0.2, ease: [0.3, 0, 0.6, 1] }}
+              />
+              {/* Œil rouge qui s'allume derrière les lunettes noires */}
+              <motion.span
+                className="pointer-events-none absolute block aspect-square w-[15%] rounded-full mix-blend-screen"
+                style={{
+                  left: `${e.x}%`,
+                  top: `${e.y}%`,
+                  x: "-50%",
+                  y: "-50%",
+                  background: "radial-gradient(circle, #fff 0%, #ff3030 14%, rgba(210,0,0,0.85) 34%, rgba(120,0,0,0) 68%)",
+                  boxShadow: "0 0 40px 12px rgba(255,0,0,0.45)",
+                }}
+                initial={{ opacity: 0, scale: 0.3 }}
+                animate={{ opacity: [0, 1, 0.75, 1], scale: [0.3, 1.2, 0.95, 1.05] }}
+                transition={{ duration: 1.4, delay: at + 0.25 }}
+              />
+            </span>
           ))}
       </motion.div>
 
@@ -288,10 +340,47 @@ function Screamer({ src, reduce, onClose }: { src: string; reduce: boolean; onCl
               transition={{ duration: 0.7, delay: at + 0.15 + i * 0.05 }}
             />
           ))}
+          {/* L'écran se fissure */}
+          <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full">
+            {CRACKS.map((d, i) => (
+              <motion.path
+                key={i}
+                d={d}
+                fill="none"
+                stroke="rgba(235,240,255,0.85)"
+                strokeWidth={i > 5 ? 1.2 : 2}
+                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="bevel"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 0.18, delay: at + 0.02 + i * 0.015, ease: "easeOut" }}
+              />
+            ))}
+          </svg>
+          {/* Coups de griffes */}
+          {CLAWS.map((c, i) => (
+            <motion.span
+              key={i}
+              aria-hidden="true"
+              className="pointer-events-none absolute block h-[2.2vmin] w-[78vw] origin-left -rotate-[24deg] bg-[linear-gradient(180deg,#ff4040,#7a0000_60%,#2a0000)]"
+              style={{ top: `${c.top}%`, left: `${c.left}%`, clipPath: "polygon(0 50%, 5% 10%, 92% 30%, 100% 50%, 92% 70%, 5% 90%)" }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.16, delay: at + 1.05 + i * 0.06, ease: "easeIn" }}
+            />
+          ))}
+          {/* Les lumières baissent d'un coup */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-black"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 0.7, 0.25] }}
+            transition={{ duration: 0.6, delay: at + 1.7 }}
+          />
           {/* Message */}
           <motion.p
             aria-hidden="true"
-            className="display pointer-events-none absolute bottom-[8%] left-1/2 whitespace-nowrap text-[clamp(1.6rem,5vw,4rem)] text-[#ff1a1a] [text-shadow:0_0_18px_#ff0000,0.05em_0.05em_0_#000]"
+            className="display pointer-events-none absolute bottom-[3%] left-1/2 whitespace-nowrap text-[clamp(1.6rem,5vw,4rem)] text-[#ff1a1a] [text-shadow:0_0_18px_#ff0000,0.05em_0.05em_0_#000]"
             style={{ translateX: "-50%" }}
             initial={{ opacity: 0, scale: 1.6 }}
             animate={{ opacity: [0, 1, 1], scale: [1.6, 1, 1.04], rotate: [-3, 2, -2, 0] }}

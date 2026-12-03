@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { ArtImage, Win } from "@/components/ui";
 import { categories, getProject, home, projects, projectsIn, type Project } from "@/data/projects";
 import { img } from "@/lib/images";
+import { site } from "@/lib/site";
 
 /**
  * Mise en page éditoriale de la sélection : tailles et décalages volontairement différents.
@@ -138,9 +139,24 @@ export default function Home() {
       {/* À propos, en bref */}
       <section aria-labelledby="bref" className="mx-auto max-w-[1600px] px-4 pt-24 md:px-8 md:pt-32">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-20">
-          <Win title="couscousman.png" bodyClassName="stage-paper" className="mx-auto w-full max-w-[18rem] -rotate-2">
-            <ArtImage slug="couscousman" id="avatar" alt="Avatar CouscousMan, mon alter ego dessiné" sizes="288px" className="block h-auto w-full" />
-          </Win>
+          {/* L'avatar mène à mon Instagram CouscousArt */}
+          <a
+            href={site.instagram.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="CouscousMan, mon alter ego dessiné : voir mon Instagram CouscousArt (nouvel onglet)"
+            title="Mon Instagram CouscousArt"
+            className="group mx-auto block w-full max-w-[18rem]"
+          >
+            <Win
+              title="couscousman.png"
+              meta={`@${site.instagram.handle}`}
+              bodyClassName="stage-paper"
+              className="-rotate-2 transition-transform duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:rotate-0 group-hover:scale-[1.03] group-hover:shadow-[9px_9px_0_var(--color-ink)]"
+            >
+              <ArtImage slug="couscousman" id="avatar" alt="" sizes="288px" className="block h-auto w-full" />
+            </Win>
+          </a>
           <div>
             <h2 id="bref" className="punch text-[clamp(2rem,4vw,3.25rem)] leading-[1.05]">
               {home.teaserTitle}
