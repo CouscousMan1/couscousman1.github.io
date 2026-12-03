@@ -3,12 +3,13 @@
   "slug": "buste-portrait",
   "order": 140,
   "file": "buste_portrait.obj",
-  "kind": "Portrait d'après photos",
+  "kind": "Commande, portrait d'après photos",
   "categories": [
     "sculpt-3d"
   ],
-  "summary": "Un portrait réaliste sculpté d'après des photos de référence : rides, bonnet en maille, cigarette.",
+  "summary": "Une commande d'un ami : le portrait sculpté de son père, décédé il y a des années, d'après des photos.",
   "intro": [
+    "Un ami m'a demandé de sculpter son père, décédé il y a des années. Je l'ai fait d'après des photos de référence.",
     "Un visage marqué, où la ressemblance passe par les rides, les poches sous les yeux et l'asymétrie de la bouche. Le bonnet en maille et le col de la veste demandent un traitement de matière différent de la peau."
   ],
   "software": [],

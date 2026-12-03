@@ -283,7 +283,7 @@ html[data-theme="fonce"] {
   --color-muted: #cbc5e8;
   color-scheme: dark;
 }
-html[data-theme="fonce"] body {
+html:is([data-theme="fonce"], [data-theme="disco"]) body {
   color: #f7f3ff;
 }
 html[data-theme="fonce"] .rayons {
@@ -297,14 +297,142 @@ html[data-theme="fonce"] .halftone-jaune {
   background-color: #2a2410;
   background-image: radial-gradient(#5c4c12 2px, transparent 2.4px);
 }
-html[data-theme="fonce"] :is(.win, .bubble, .bevel, .cta, .burst, .taskbar, [class*="bg-paper"], [class*="bg-jaune"], [class*="bg-rose"]) {
+html:is([data-theme="fonce"], [data-theme="disco"]) :is(.win, .bubble, .bevel, .cta, .burst, .taskbar, [class*="bg-paper"], [class*="bg-jaune"], [class*="bg-rose"]) {
   color: var(--color-ink);
 }
-html[data-theme="fonce"] :is(.win, .bubble, [class*="bg-paper"]) .text-muted {
+html:is([data-theme="fonce"], [data-theme="disco"]) :is(.win, .bubble, [class*="bg-paper"]) .text-muted {
   color: #3b3b3b;
 }
-html[data-theme="fonce"] footer :is(.border-ink, [class*="border-ink"]) {
+html:is([data-theme="fonce"], [data-theme="disco"]) footer :is(.border-ink, [class*="border-ink"]) {
   border-color: #4a4378;
+}
+
+/* « disco » : piste de danse de nuit. Les trois couleurs de BD tournent lentement sur le
+   cercle chromatique, les rayons deviennent multicolores et pivotent, deux projecteurs
+   balaient le fond. Aucun clignotement ; tout s'arrête si l'on réduit les animations.
+   Les œuvres elles-mêmes ne sont jamais teintées. */
+@property --disco-h {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes disco-spin {
+  to { --disco-h: 360deg; }
+}
+html[data-theme="disco"] {
+  --color-canvas: #12061f;
+  --color-muted: #d9c9f2;
+  --color-dot: oklch(0.42 0.2 calc(300deg + var(--disco-h)));
+  --color-jaune: oklch(0.9 0.17 calc(95deg + var(--disco-h)));
+  --color-rose: oklch(0.74 0.24 calc(350deg + var(--disco-h)));
+  --color-bleu: oklch(0.6 0.22 calc(260deg + var(--disco-h)));
+  color-scheme: dark;
+  animation: disco-spin 18s linear infinite;
+}
+html[data-theme="disco"] .rayons {
+  background: repeating-conic-gradient(
+    from var(--disco-h) at 50% 55%,
+    #ff2fb4 0deg 7deg, #1a0b2e 7deg 14deg,
+    #ffd21f 14deg 21deg, #1a0b2e 21deg 28deg,
+    #2fd0ff 28deg 35deg, #1a0b2e 35deg 42deg,
+    #7dff4a 42deg 49deg, #1a0b2e 49deg 56deg
+  );
+}
+html[data-theme="disco"] .halftone-rose {
+  background-color: #2b0b33;
+  background-image: radial-gradient(var(--color-rose) 2.2px, transparent 2.6px);
+}
+html[data-theme="disco"] .halftone-jaune {
+  background-color: #1d1030;
+  background-image: radial-gradient(var(--color-jaune) 2px, transparent 2.4px);
+}
+/* Projecteurs derrière le contenu */
+html[data-theme="disco"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at calc(50% + 32% * cos(var(--disco-h))) calc(45% + 28% * sin(var(--disco-h))), rgb(255 47 180 / 0.28), transparent 32%),
+    radial-gradient(circle at calc(50% - 32% * cos(var(--disco-h))) calc(45% - 28% * sin(var(--disco-h))), rgb(47 208 255 / 0.26), transparent 32%);
+}
+/* Paillettes de lumière renvoyées par la boule, qui dérivent sur le fond */
+html[data-theme="disco"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.85) 0 1.6px, transparent 2.6px) 0 0 / 90px 90px,
+    radial-gradient(circle, rgb(255 47 180 / 0.8) 0 2px, transparent 3px) 40px 25px / 130px 130px,
+    radial-gradient(circle, rgb(47 208 255 / 0.8) 0 2px, transparent 3px) 75px 60px / 160px 160px,
+    radial-gradient(circle, rgb(255 210 31 / 0.75) 0 1.6px, transparent 2.6px) 20px 95px / 110px 110px;
+  animation: disco-flecks 40s linear infinite;
+}
+@keyframes disco-flecks {
+  to {
+    background-position: 360px 180px, -390px 260px, 480px -320px, -330px -220px;
+  }
+}
+
+/* La boule à facettes, accrochée en haut à droite (visible seulement en ambiance disco) */
+.disco-ball {
+  display: none;
+}
+html[data-theme="disco"] .disco-ball {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: clamp(0.75rem, 5vw, 4.5rem);
+  z-index: 45;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: disco-sway 6s ease-in-out infinite alternate;
+}
+.disco-ball::before {
+  content: "";
+  width: 3px;
+  height: clamp(0.75rem, 3vh, 1.75rem);
+  background: #cfc6e8;
+}
+.disco-ball span {
+  display: block;
+  width: clamp(3.5rem, 6vw, 5rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 3px solid var(--color-ink);
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0 6%, transparent 22%),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.4) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.4) 0 1.5px, transparent 1.5px 9px),
+    conic-gradient(from var(--disco-h), #ff2fb4, #ffd21f, #2fd0ff, #7dff4a, #c9c9ff, #ff2fb4);
+  box-shadow:
+    0 0 24px 6px rgb(255 47 180 / 0.45),
+    0 0 60px 18px rgb(47 208 255 / 0.25),
+    4px 4px 0 var(--color-ink);
+  animation: disco-facets 2.4s linear infinite;
+}
+@keyframes disco-facets {
+  to {
+    background-position: 0 0, 0 0, 36px 0, 0 0;
+  }
+}
+@keyframes disco-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="disco"],
+  html[data-theme="disco"] body::after,
+  html[data-theme="disco"] .disco-ball,
+  .disco-ball span {
+    animation: none;
+  }
 }
 
 /* Screamer : neige de télévision qui grésille */

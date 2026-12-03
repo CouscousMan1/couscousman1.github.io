@@ -53,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Ambiance choisie dans le menu (clair / foncé), appliquée avant l'affichage pour éviter un flash */}
         <InlineScript
-          html={`try{var t=localStorage.getItem("ambiance");if(t==="clair"||t==="fonce")document.documentElement.dataset.theme=t}catch(e){}`}
+          html={`try{var t=localStorage.getItem("ambiance");if(t==="clair"||t==="fonce"||t==="disco")document.documentElement.dataset.theme=t}catch(e){}`}
         />
       </head>
       <body>
@@ -67,6 +67,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <PageBoom />
         <JojoLayer />
         <BackToTop />
+        <div aria-hidden="true" className="disco-ball">
+          <span />
+        </div>
         <Taskbar />
       </body>
     </html>

@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Moon, Sparkles, Sun } from "lucide-react";
+import { Disc3, Moon, Sparkles, Sun } from "lucide-react";
 
 const KEY = "ambiance";
 const OPTIONS = [
   { value: "clair", label: "Clair", Icon: Sun },
   { value: "normal", label: "Normal", Icon: Sparkles },
   { value: "fonce", label: "Foncé", Icon: Moon },
+  { value: "disco", label: "Disco", Icon: Disc3 },
 ] as const;
 
 function applyTheme(value: string) {
@@ -20,7 +21,7 @@ function applyTheme(value: string) {
   else root.setAttribute("data-theme", value);
 }
 
-/** Ambiance du portfolio : plus clair, tel quel ou plus foncé. Le choix est gardé pour les visites suivantes. */
+/** Ambiance du portfolio : plus clair, tel quel, plus foncé ou boule à facettes multicolore. Le choix est gardé pour les visites suivantes. */
 export function ThemeSwitch() {
   const [theme, setTheme] = useState<string>(() =>
     typeof document === "undefined" ? "normal" : (document.documentElement.dataset.theme ?? "normal"),
@@ -34,7 +35,7 @@ export function ThemeSwitch() {
   return (
     <div className="px-3 py-2">
       <p className="display mb-2 text-xs">Ambiance</p>
-      <div role="group" aria-label="Ambiance du portfolio" className="flex gap-1.5">
+      <div role="group" aria-label="Ambiance du portfolio" className="grid grid-cols-2 gap-1.5">
         {OPTIONS.map(({ value, label, Icon }) => (
           <button
             key={value}

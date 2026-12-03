@@ -2,18 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Hand, Music, Radio, Shuffle, VolumeX, X } from "lucide-react";
+import { CassetteTape, Hand, Music, Radio, Shuffle, VolumeX, X } from "lucide-react";
 import { getPlayer, renderLoop, STATIONS, stationById } from "@/lib/music";
+import { CASSETTE } from "@/lib/cassette";
 
 const KEY = "couscousos-musique";
 const STATION_KEY = "couscousos-station";
 const MODE_KEY = "couscousos-radio-mode";
+
+/** Charge un morceau de la cassette dans le lecteur et le lance. */
+function loadTrack(a: HTMLAudioElement, src: string, onEnd: () => void) {
+  a.src = src;
+  a.volume = 0.85;
+  a.onended = onEnd;
+  return a.play();
+}
 
 /**
  * Musique de fond et radio de la barre des tâches.
  * Coupée par défaut ; le choix (allumée, station) est mémorisé. Le navigateur exige un geste
  * avant de jouer du son : si la musique était activée, elle reprend au premier clic ou touche.
  * Elle se met en pause pendant la lecture d'une vidéo et quand l'onglet est caché.
+ * Un petit bouton cassette, discret, affiche la « Face B » : les sons créés par Jérémy avec l'IA.
  */
 export function MusicToggle() {
   const [on, setOn] = useState(false);
@@ -28,6 +38,11 @@ export function MusicToggle() {
   const panel = useRef<HTMLDivElement>(null);
   const radioButton = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
+  /** Face B : affichée ou non, morceau en cours (null = rien). */
+  const [showTape, setShowTape] = useState(false);
+  const [tape, setTape] = useState<number | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const tapeTop = useRef<HTMLLIElement>(null);
   /** La radio aléatoire a changé de station : on suit dans l'interface. */
   const followShuffle = (id: string) => {
     setStation(id);
@@ -85,14 +100,28 @@ export function MusicToggle() {
     document.addEventListener("pause", sync, true);
     document.addEventListener("ended", sync, true);
     document.addEventListener("visibilitychange", sync);
+    // Une vidéo démarre ou le thème de Giorno se lance : la cassette s'arrête aussi.
+    const stopCassette = () => {
+      if (audio.current && !audio.current.paused) {
+        audio.current.pause();
+        setTape(null);
+      }
+    };
+    const onOtherPlay = (e: Event) => {
+      if (e.target !== audio.current) stopCassette();
+    };
+    document.addEventListener("play", onOtherPlay, true);
     const onExternal = (e: Event) => {
       external.current = Boolean((e as CustomEvent<boolean>).detail);
+      if (external.current) stopCassette();
       setHeld(external.current);
       sync();
     };
     window.addEventListener("couscous-media", onExternal);
     return () => {
       window.removeEventListener("couscous-media", onExternal);
+      document.removeEventListener("play", onOtherPlay, true);
+      audio.current?.pause();
       clearTimeout(t);
       if (first) {
         window.removeEventListener("pointerdown", first);
@@ -126,7 +155,38 @@ export function MusicToggle() {
     };
   }, [open]);
 
+  const stopTape = () => {
+    audio.current?.pause();
+    setTape(null);
+  };
+
+  /** Lance un morceau de la cassette : la radio synthétique se tait, puis la cassette enchaîne en boucle. */
+  const playTape = (i: number) => {
+    setOn(false);
+    wanted.current = false;
+    localStorage.setItem(KEY, "off");
+    getPlayer().stop();
+    const a = audio.current ?? new Audio();
+    audio.current = a;
+    setTape(i);
+    loadTrack(a, CASSETTE[i].src, () => playTape((i + 1) % CASSETTE.length)).catch(() => setTape(null));
+  };
+
+  /** Le petit bouton cassette : montre ou cache la Face B, et y fait défiler la liste (sans bouger la page). */
+  const toggleTape = () => {
+    const next = !showTape;
+    setShowTape(next);
+    if (!next) return;
+    setTimeout(() => {
+      const li = tapeTop.current;
+      const list = li?.parentElement;
+      if (li && list)
+        list.scrollBy({ top: li.getBoundingClientRect().top - list.getBoundingClientRect().top - 8, behavior: reduce ? "auto" : "smooth" });
+    }, 60);
+  };
+
   const setPlaying = (next: boolean) => {
+    stopTape();
     setOn(next);
     wanted.current = next;
     localStorage.setItem(KEY, next ? "on" : "off");
@@ -153,23 +213,25 @@ export function MusicToggle() {
   };
 
   const current = stationById(station);
+  /** Du son sort de la radio : une station ou la cassette. */
+  const audible = on || tape !== null;
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setPlaying(!on)}
-        aria-pressed={on}
-        aria-label={on ? "Couper la musique de fond" : "Activer la musique de fond"}
-        title={on ? "Couper la musique" : "Musique de fond"}
-        className={`flex items-center gap-1 hover:text-rose ${on ? "text-rose" : ""}`}
+        onClick={() => setPlaying(!audible)}
+        aria-pressed={audible}
+        aria-label={audible ? "Couper la musique de fond" : "Activer la musique de fond"}
+        title={audible ? "Couper la musique" : "Musique de fond"}
+        className={`flex items-center gap-1 hover:text-rose ${audible ? "text-rose" : ""}`}
       >
-        {on ? (
+        {audible ? (
           <Music size={18} strokeWidth={2.5} aria-hidden className="animate-[bob_0.55s_ease-in-out_infinite_alternate] motion-reduce:animate-none" />
         ) : (
           <VolumeX size={18} strokeWidth={2.5} aria-hidden />
         )}
-        <span className="display hidden pt-0.5 text-[0.8rem] lg:inline">{on ? "ON" : "OFF"}</span>
+        <span className="display hidden pt-0.5 text-[0.8rem] lg:inline">{audible ? "ON" : "OFF"}</span>
       </button>
 
       <button
@@ -178,12 +240,12 @@ export function MusicToggle() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="radio-couscous"
-        aria-label={`Radio : ${current.name}. Choisir un style de musique`}
+        aria-label={`Radio : ${tape !== null ? CASSETTE[tape].title : current.name}. Choisir un style de musique`}
         title="Radio : choisir un style de musique"
         className={`flex items-center gap-1 hover:text-bleu ${open ? "text-bleu" : ""}`}
       >
         <Radio size={18} strokeWidth={2.5} aria-hidden />
-        <span className="display hidden max-w-[7.5rem] truncate pt-0.5 text-[0.8rem] xl:inline">{current.name}</span>
+        <span className="display hidden max-w-[7.5rem] truncate pt-0.5 text-[0.8rem] xl:inline">{tape !== null ? CASSETTE[tape].title : current.name}</span>
       </button>
 
       <AnimatePresence>
@@ -203,9 +265,19 @@ export function MusicToggle() {
               <p className="display text-lg [-webkit-text-stroke:0.5px_var(--color-ink)]">Radio Couscous</p>
               <button
                 type="button"
+                onClick={toggleTape}
+                aria-pressed={showTape}
+                aria-label="Face B : mes sons créés avec l'IA"
+                title="Face B"
+                className={`ml-auto grid size-6 place-items-center rounded-full transition-opacity hover:opacity-100 focus-visible:opacity-100 ${showTape || tape !== null ? "opacity-100" : "opacity-35"}`}
+              >
+                <CassetteTape size={14} strokeWidth={2.5} aria-hidden />
+              </button>
+              <button
+                type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Fermer la radio"
-                className="ml-auto grid size-7 place-items-center rounded-full border-2 border-ink bg-paper text-ink hover:bg-rose"
+                className="grid size-7 place-items-center rounded-full border-2 border-ink bg-paper text-ink hover:bg-rose"
               >
                 <X size={15} strokeWidth={3} aria-hidden />
               </button>
@@ -255,11 +327,48 @@ export function MusicToggle() {
                   </li>
                 );
               })}
+              {(showTape || tape !== null) && (
+                <>
+                  <li ref={tapeTop} className="mt-2 border-t-2 border-dashed border-ink px-1 pt-2">
+                    <p className="display flex items-center gap-2 text-[1rem]">
+                      <CassetteTape size={18} strokeWidth={2.5} aria-hidden />
+                      Face B
+                    </p>
+                    <p className="text-[0.8rem] font-semibold">Mes propres sons, créés avec l&apos;IA.</p>
+                  </li>
+                  {CASSETTE.map((t, i) => {
+                    const playing = tape === i;
+                    return (
+                      <li key={t.id}>
+                        <button
+                          type="button"
+                          onClick={() => (playing ? stopTape() : playTape(i))}
+                          aria-pressed={playing}
+                          className={`flex w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-colors ${
+                            playing ? "border-ink bg-rose" : "border-transparent hover:border-ink hover:bg-rose/30"
+                          }`}
+                        >
+                          <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-paper">
+                            {playing ? (
+                              <Music size={14} strokeWidth={2.75} aria-hidden className="animate-[bob_0.55s_ease-in-out_infinite_alternate] motion-reduce:animate-none" />
+                            ) : (
+                              <span aria-hidden className="ml-0.5 border-y-[5px] border-l-[8px] border-y-transparent border-l-ink" />
+                            )}
+                          </span>
+                          <span className="display block text-[1rem]">{t.title}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </>
+              )}
             </ul>
             <p className="border-t-2 border-dashed border-ink px-4 py-2 text-[0.8rem] font-semibold">
               {held
                 ? "En pause : le thème de Giorno joue. La radio reprendra quand il s'arrêtera."
-                : auto
+                : tape !== null
+                  ? "Face B en lecture : la cassette enchaîne les morceaux. Clique sur le morceau en cours pour l'arrêter."
+                  : auto
                   ? "Radio aléatoire : une nouvelle station toutes les minutes environ."
                   : on
                   ? "Clique sur la station en cours pour couper le son."
