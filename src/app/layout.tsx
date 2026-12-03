@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Luckiest_Guy } from "next/font/google";
 import { Taskbar } from "@/components/Taskbar";
 import { PageBoom } from "@/components/Boom";
 import { JojoLayer } from "@/components/JojoLayer";
+import { BackToTop } from "@/components/BackToTop";
 import { InlineScript } from "@/components/InlineScript";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="contenu">{children}</main>
         <PageBoom />
         <JojoLayer />
+        <BackToTop />
         <Taskbar />
       </body>
     </html>

@@ -324,7 +324,7 @@ function GooglyEye({ look, side, reduce }: { look: { x: number; y: number } | nu
             : { x: 0, rotate: 0 }
         }
         transition={{ duration: gone ? 0.6 : 0.45 }}
-        className={`relative mx-[0.03em] inline-block size-[0.82em] translate-y-[0.06em] cursor-pointer select-none rounded-full border-[0.075em] border-ink align-baseline shadow-[0.05em_0.05em_0_var(--color-ink)] transition-colors duration-300 ${
+        className={`relative mx-[0.03em] inline-block size-[0.82em] translate-y-[0.06em] cursor-pointer before:absolute before:-inset-[0.2em] before:rounded-full before:content-[''] select-none rounded-full border-[0.075em] border-ink align-baseline shadow-[0.05em_0.05em_0_var(--color-ink)] transition-colors duration-300 ${
           gone ? "bg-[radial-gradient(circle,#000_0%,#2a0000_55%,#9b0d1a_100%)]" : hurt === 1 ? "bg-[#ffc9c9]" : hurt === 2 ? "bg-[#fff0f0]" : "bg-paper"
         }`}
       >
@@ -479,7 +479,8 @@ export function HeroDesktop({
   }, [reduce]);
 
   const onSectionPointerDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest("a, button, li")) return;
+    // Pas de bulles sur les liens, les cases, ni sur « aka CouscousArt » (on y crève les yeux tranquille).
+    if ((e.target as HTMLElement).closest("a, button, li, [data-no-boom]")) return;
     boom(e.clientX, e.clientY);
   };
 
@@ -530,6 +531,7 @@ export function HeroDesktop({
           </span>
           <span
             aria-hidden="true"
+            data-no-boom
             className="display mt-3 block text-[clamp(1.6rem,4.2vw,3.4rem)] [text-shadow:0.06em_0.06em_0_var(--color-rose)] deskp:pl-[0.4em]"
           >
             aka C<GooglyEye look={look} side="left" reduce={!!reduce} />
@@ -541,7 +543,7 @@ export function HeroDesktop({
 
         {/* Cases d'œuvres */}
         <ul
-          className="relative z-10 mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 deskp:absolute deskp:inset-0 deskp:m-0 deskp:block"
+          className="relative z-10 mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 deskp:pointer-events-none deskp:absolute deskp:inset-0 deskp:m-0 deskp:block [&>li]:pointer-events-auto"
           aria-label="Œuvres à la une"
         >
           {panels.map(
