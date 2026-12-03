@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -42,15 +42,14 @@ function whimper() {
 
 /**
  * Easter egg : trois clics sur l'emblème d'Ati et il aboie un lien WhatsApp.
- * Si on ferme la bulle sans être allé sur WhatsApp, Ati est triste.
+ * Si on ferme la bulle sans être allé sur WhatsApp, Ati gémit et l'image reste triste
+ * (grisée, avec son message) jusqu'à ce qu'on le caresse à nouveau.
  * Rien ne l'annonce à l'écran ; au clavier, l'emblème est un bouton comme un autre.
  */
 export function AtiEgg({ phone }: { phone: string }) {
   const [clicks, setClicks] = useState(0);
   const [sad, setSad] = useState(false);
   const wrote = useRef(false);
-  const sadTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(sadTimer.current), []);
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const reduce = useReducedMotion();
   const close = () => {
@@ -58,18 +57,17 @@ export function AtiEgg({ phone }: { phone: string }) {
       setClicks(0);
       return;
     }
-    // Parti sans écrire : Ati est triste un moment, puis la bulle se ferme.
+    // Parti sans écrire : la bulle se ferme, Ati gémit et l'image reste triste.
     setSad(true);
+    setClicks(0);
     whimper();
-    clearTimeout(sadTimer.current);
-    sadTimer.current = setTimeout(() => {
-      setSad(false);
-      setClicks(0);
-    }, 3200);
   };
   const pet = () => {
-    if (sad) return;
-    setClicks((c) => Math.min(c + 1, CLICKS));
+    // Une caresse le console : il redevient joyeux et on recommence à compter.
+    if (sad) {
+      setSad(false);
+      setClicks(1);
+    } else setClicks((c) => Math.min(c + 1, CLICKS));
     if (!reduce && scope.current)
       animate(
         scope.current,
@@ -113,38 +111,27 @@ export function AtiEgg({ phone }: { phone: string }) {
               transition={{ type: "spring", stiffness: 420, damping: 15 }}
               className="bubble text-center"
             >
-              {sad ? (
-                <div role="status">
-                  <p className="display text-[1.6rem]">Snif… Ouin…</p>
-                  <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
-                    Tu pars sans m&apos;écrire ? Je suis tout triste… Ati va bouder dans son panier.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <p className="display text-[1.6rem]">WOUF WOUF !</p>
-                  <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
-                    Bravo, tu m&apos;as trouvé ! Tellement un bon toutou à sa maman. Du coup, tu peux m&apos;écrire sur
-                    WhatsApp directement.
-                  </p>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => (wrote.current = true)}
-                    className="cta mt-3 !bg-[#25d366] text-[0.95rem]"
-                  >
-                    WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={close}
-                    className="mt-3 block w-full text-xs underline"
-                  >
-                    Fermer
-                  </button>
-                </>
-              )}
+              <p className="display text-[1.6rem]">WOUF WOUF !</p>
+              <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
+                Bravo, tu m&apos;as trouvé ! Tellement un bon toutou à sa maman. Du coup, tu peux m&apos;écrire sur
+                WhatsApp directement.
+              </p>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => (wrote.current = true)}
+                className="cta mt-3 !bg-[#25d366] text-[0.95rem]"
+              >
+                WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={close}
+                className="mt-3 block w-full text-xs underline"
+              >
+                Fermer
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -160,7 +147,7 @@ export function AtiEgg({ phone }: { phone: string }) {
             aria-label="Caresser Ati"
             aria-expanded={open}
             onClick={pet}
-            className="block w-full cursor-default"
+            className="relative block w-full cursor-default"
           >
             <ArtImage
               slug="ati"
@@ -169,6 +156,19 @@ export function AtiEgg({ phone }: { phone: string }) {
               sizes="272px"
               className="block h-auto w-full"
             />
+            <AnimatePresence>
+              {sad && (
+                <motion.span
+                  role="status"
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, rotate: -6 }}
+                  animate={{ opacity: 1, y: 0, rotate: -3 }}
+                  exit={{ opacity: 0 }}
+                  className="bubble !absolute inset-x-2 bottom-2 block !px-3 !py-2 text-center text-[0.95rem] font-semibold leading-snug"
+                >
+                  Ati est triste que tu ne lui envoies pas de message.
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         </Win>
       </div>
