@@ -178,7 +178,6 @@ if (jobs.length) {
 }
 
 // --- Sorties
-const digits = text(site.phone).replace(/\D/g, "");
 const siteOut = {
   name: text(site.name),
   alias: text(site.alias),
@@ -186,8 +185,6 @@ const siteOut = {
   studies: text(site.studies),
   location: text(site.location),
   email: text(site.email),
-  phone: text(site.phone),
-  phoneHref: digits.startsWith("0") ? `+33${digits.slice(1)}` : digits ? `+${digits}` : "",
   instagram: text(site.instagram),
   linkedin: text(site.linkedin),
 };

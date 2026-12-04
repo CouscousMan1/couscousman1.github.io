@@ -215,6 +215,5 @@ collections:
           - { name: studies, label: Formation (phrase courte), widget: string }
           - { name: location, label: Lieu, widget: string }
           - { name: email, label: E-mail, widget: string }
-          - { name: phone, label: Téléphone, widget: string, required: false }
           - { name: instagram, label: Lien Instagram, widget: string }
           - { name: linkedin, label: Lien LinkedIn, widget: string }

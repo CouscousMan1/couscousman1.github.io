@@ -7,9 +7,14 @@ import {
   useAnimate,
   useReducedMotion,
 } from "motion/react";
+import { Instagram } from "@/components/BrandIcons";
 import { ArtImage, Win } from "@/components/ui";
 
 const CLICKS = 3;
+
+/** Instagram ne permet pas de pré-remplir un message : on le copie, le visiteur n'a plus qu'à coller. */
+const MESSAGE =
+  "Salut Jérémy ! Ati m'a filé ton Insta contre trois caresses. Il dit que tu lui dois une croquette, et moi je voulais te parler de ton travail 🐶";
 
 /** Petit gémissement de chien triste : deux plaintes qui descendent. */
 function whimper() {
@@ -41,18 +46,20 @@ function whimper() {
 }
 
 /**
- * Easter egg : trois clics sur l'emblème d'Ati et il aboie un lien WhatsApp.
- * Si on ferme la bulle sans être allé sur WhatsApp, Ati gémit et l'image reste triste
+ * Easter egg : trois clics sur l'emblème d'Ati et il aboie un lien vers les messages Instagram.
+ * Si on ferme la bulle sans être allé sur Instagram, Ati gémit et l'image reste triste
  * (grisée, avec son message) jusqu'à ce qu'on le caresse à nouveau.
  * Rien ne l'annonce à l'écran ; au clavier, l'emblème est un bouton comme un autre.
  */
-export function AtiEgg({ phone }: { phone: string }) {
+export function AtiEgg({ handle }: { handle: string }) {
   const [clicks, setClicks] = useState(0);
   const [sad, setSad] = useState(false);
   const wrote = useRef(false);
+  const [copied, setCopied] = useState(false);
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const reduce = useReducedMotion();
   const close = () => {
+    setCopied(false);
     if (wrote.current) {
       setClicks(0);
       return;
@@ -76,11 +83,15 @@ export function AtiEgg({ phone }: { phone: string }) {
       );
   };
   const open = clicks >= CLICKS;
-  const digits = phone.replace(/\D/g, "");
-  const text = encodeURIComponent(
-    "Bonjour Jérémy, Ati m'a donné ton WhatsApp en douce !",
-  );
-  const href = digits ? `https://wa.me/${digits}?text=${text}` : "";
+  const href = handle ? `https://ig.me/m/${handle}` : "";
+  const write = () => {
+    wrote.current = true;
+    // Copie le message pendant que l'onglet Instagram s'ouvre.
+    navigator.clipboard?.writeText(MESSAGE).then(
+      () => setCopied(true),
+      () => {},
+    );
+  };
   if (!href) {
     return (
       <Win
@@ -113,22 +124,29 @@ export function AtiEgg({ phone }: { phone: string }) {
             >
               <p className="display text-[1.6rem]">WOUF WOUF !</p>
               <p className="mt-1 text-[0.95rem] font-semibold leading-snug">
-                Bravo, tu m&apos;as trouvé ! Tellement un bon toutou à sa maman. Du coup, tu peux m&apos;écrire sur
-                WhatsApp directement.
+                Bravo, tu m&apos;as trouvé ! Tellement un bon toutou à sa maman. Du coup, écris directement à
+                Jérémy sur Instagram, @{handle}.
+              </p>
+              <p className="mt-2 rounded-lg border-2 border-dashed border-ink/40 px-2 py-1.5 text-left text-[0.85rem] italic leading-snug">
+                « {MESSAGE} »
               </p>
               <a
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => (wrote.current = true)}
-                className="cta mt-3 !bg-[#25d366] text-[0.95rem]"
+                onClick={write}
+                className="cta mt-3 text-[0.95rem]"
               >
-                WhatsApp
+                <Instagram size={18} aria-hidden />
+                Copier et envoyer
               </a>
+              <p role="status" className="mt-2 min-h-[1.1em] text-xs font-semibold">
+                {copied ? "Message copié : colle-le dans la discussion !" : ""}
+              </p>
               <button
                 type="button"
                 onClick={close}
-                className="mt-3 block w-full text-xs underline"
+                className="mt-1 block w-full text-xs underline"
               >
                 Fermer
               </button>

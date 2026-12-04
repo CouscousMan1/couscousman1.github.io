@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Instagram, Linkedin } from "@/components/BrandIcons";
 import { ContactForm, CopyEmail } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
@@ -38,12 +38,6 @@ export default function ContactPage() {
                   <CopyEmail />
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone size={20} aria-hidden />
-                  <a className="link" href={`tel:${site.phoneHref}`}>
-                    {site.phone}
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
                   <Instagram size={20} aria-hidden />
                   <a className="link" href={site.instagram.url} target="_blank" rel="noreferrer">
                     @{site.instagram.handle}
@@ -63,7 +57,7 @@ export default function ContactPage() {
                 </li>
               </ul>
             </Win>
-            <AtiEgg phone={site.phoneHref} />
+            <AtiEgg handle={site.instagram.handle} />
           </div>
         </div>
       </div>
