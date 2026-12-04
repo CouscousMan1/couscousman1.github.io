@@ -1399,6 +1399,9 @@ const loopSeconds = (st: Station) => (st.bars * STEPS * 60) / st.bpm / 4;
 class Player {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  /** Volume choisi par le visiteur, après le compresseur pour ne pas changer le son. */
+  private vol: GainNode | null = null;
+  volume = 1;
   private bus: Bus | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   private step = 0;
@@ -1408,6 +1411,11 @@ class Player {
   /** Radio aléatoire : une autre station au hasard environ toutes les 75 s, au début d'une boucle. */
   private shuffle = false;
   private onShuffle: ((id: string) => void) | null = null;
+
+  setVolume(v: number) {
+    this.volume = v;
+    if (this.ctx && this.vol) this.vol.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
+  }
 
   setShuffle(on: boolean, onChange: ((id: string) => void) | null) {
     this.shuffle = on;
@@ -1429,7 +1437,10 @@ class Player {
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -16;
     comp.ratio.value = 3;
-    comp.connect(ctx.destination);
+    const vol = ctx.createGain();
+    vol.gain.value = this.volume;
+    comp.connect(vol).connect(ctx.destination);
+    this.vol = vol;
     const master = ctx.createGain();
     master.gain.value = 0;
     master.connect(comp);

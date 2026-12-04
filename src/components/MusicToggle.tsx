@@ -2,18 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CassetteTape, Hand, Music, Radio, Shuffle, VolumeX, X } from "lucide-react";
+import { CassetteTape, Hand, Music, Radio, Shuffle, Volume2, VolumeX, X } from "lucide-react";
 import { getPlayer, renderLoop, STATIONS, stationById } from "@/lib/music";
 import { CASSETTE } from "@/lib/cassette";
 
 const KEY = "couscousos-musique";
 const STATION_KEY = "couscousos-station";
 const MODE_KEY = "couscousos-radio-mode";
+const VOL_KEY = "couscousos-volume";
 
 /** Charge un morceau de la cassette dans le lecteur et le lance. */
 function loadTrack(a: HTMLAudioElement, src: string, onEnd: () => void) {
   a.src = src;
-  a.volume = 0.85;
+  a.volume = 0.85 * getPlayer().volume;
   a.onended = onEnd;
   return a.play();
 }
@@ -31,6 +32,8 @@ export function MusicToggle() {
   const [open, setOpen] = useState(false);
   /** « auto » : la radio change de station toute seule, au hasard. */
   const [auto, setAuto] = useState(false);
+  /** Position du curseur de volume, de 0 à 1 (le gain appliqué est son carré, plus naturel à l'oreille). */
+  const [volume, setVolume] = useState(1);
   const wanted = useRef(false);
   /** Un autre son du site joue (thème de Giorno…) : la radio reste muette jusqu'à ce qu'il s'arrête. */
   const external = useRef(false);
@@ -78,11 +81,15 @@ export function MusicToggle() {
     player.setStation(savedStation);
     const savedAuto = localStorage.getItem(MODE_KEY) === "auto";
     player.setShuffle(savedAuto, savedAuto ? followShuffle : null);
+    const sv = parseFloat(localStorage.getItem(VOL_KEY) ?? "");
+    const savedVol = sv >= 0 && sv <= 1 ? sv : 1;
+    player.setVolume(savedVol * savedVol);
     const saved = localStorage.getItem(KEY) === "on";
     let first: (() => void) | null = null;
     const t = setTimeout(() => {
       setStation(savedStation);
       setAuto(savedAuto);
+      setVolume(savedVol);
       if (saved) setOn(true);
     }, 0);
     if (saved) {
@@ -212,6 +219,13 @@ export function MusicToggle() {
     if (!on) setPlaying(true);
   };
 
+  const changeVolume = (v: number) => {
+    setVolume(v);
+    localStorage.setItem(VOL_KEY, String(v));
+    getPlayer().setVolume(v * v);
+    if (audio.current) audio.current.volume = 0.85 * v * v;
+  };
+
   const current = stationById(station);
   /** Du son sort de la radio : une station ou la cassette. */
   const audible = on || tape !== null;
@@ -299,6 +313,21 @@ export function MusicToggle() {
                 </button>
               ))}
             </div>
+            <label className="flex items-center gap-3 border-b-2 border-dashed border-ink px-4 py-2">
+              {volume === 0 ? <VolumeX size={18} strokeWidth={2.5} aria-hidden /> : <Volume2 size={18} strokeWidth={2.5} aria-hidden />}
+              <span className="sr-only">Volume</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(e) => changeVolume(Number(e.target.value))}
+                aria-valuetext={`${Math.round(volume * 100)} %`}
+                className="w-full cursor-pointer accent-rose"
+              />
+              <span className="display w-11 shrink-0 text-right text-[0.8rem]">{Math.round(volume * 100)} %</span>
+            </label>
             <ul className="max-h-[min(24rem,52vh)] space-y-1 overflow-y-auto overscroll-contain p-2">
               {STATIONS.map((s) => {
                 const playing = on && s.id === station;
