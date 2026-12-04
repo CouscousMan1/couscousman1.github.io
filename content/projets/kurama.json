@@ -1,0 +1,77 @@
+{
+  "title": "Kurama",
+  "slug": "kurama",
+  "order": 65,
+  "file": "kurama.glb",
+  "kind": "Sculpt 3D stylisé",
+  "categories": [
+    "sculpt-3d"
+  ],
+  "summary": "Le renard à neuf queues de Kurama, le resto de sushi où je vais boire mon Haruno et manger mon onigiri.",
+  "intro": [
+    "Kurama, c'est une enseigne de sushi et de matcha à La Valentine, à Marseille. J'y vais très souvent boire mon Haruno et manger mon onigiri, alors j'ai sculpté son renard à neuf queues.",
+    "Un corps fin, des queues en flammes orange et blanches et des marques blanches sur le visage : le modèle est présenté en couleur sous plusieurs angles, puis en terre grise pour lire les volumes."
+  ],
+  "credit": "Kurama, sushi & matcha café à La Valentine (Marseille) : instagram.com/kuramasushi.marseille",
+  "software": [
+    "Nomad Sculpt"
+  ],
+  "skills": [
+    "Sculpt stylisé",
+    "Couleur",
+    "Rendu"
+  ],
+  "cover": {
+    "image": "/uploads/kurama-trois-quarts.jpg",
+    "alt": "Le renard de Kurama de trois quarts, orange et blanc, ses neuf queues déployées"
+  },
+  "coverStage": "dark",
+  "steps": [],
+  "sections": [
+    {
+      "title": "Le tour complet",
+      "layout": "video",
+      "stage": "dark",
+      "video": {
+        "src": "/works/kurama/turntable.mp4",
+        "poster": "/uploads/kurama-face.jpg",
+        "label": "Le renard de Kurama tourne sur lui-même, 12 secondes"
+      },
+      "shots": []
+    },
+    {
+      "title": "Sous tous les angles",
+      "layout": "trio",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/uploads/kurama-face.jpg",
+          "alt": "Le renard de Kurama de face, marques blanches et museau noir"
+        },
+        {
+          "image": "/uploads/kurama-profil.jpg",
+          "alt": "Le renard de Kurama de profil, oreilles couchées vers l'arrière"
+        },
+        {
+          "image": "/uploads/kurama-dos.jpg",
+          "alt": "Le renard de Kurama de dos, ses neuf queues en éventail"
+        }
+      ]
+    },
+    {
+      "title": "En terre grise",
+      "layout": "pair",
+      "stage": "dark",
+      "shots": [
+        {
+          "image": "/uploads/kurama-clay-face.jpg",
+          "alt": "Le sculpt de Kurama sans couleur, de face"
+        },
+        {
+          "image": "/uploads/kurama-clay-profil.jpg",
+          "alt": "Le sculpt de Kurama sans couleur, de profil"
+        }
+      ]
+    }
+  ]
+}
