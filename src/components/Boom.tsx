@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 /** Sur l'accueil : les noms des personnages et des projets. */
 export const CHARACTER_WORDS = [
@@ -30,6 +30,8 @@ export const SOUND_WORDS = [
   "BIM !",
   "ZBAM !",
 ];
+
+const MAX_SPARKS = 500;
 
 export const POP = ["#ffe01b", "#ff3b2f", "#1e6bff", "#ff5cc8", "#ffffff"];
 
@@ -248,6 +250,8 @@ export class Fireworks {
         star: Math.random() < 0.3,
       });
     }
+    // Spam de clics : on garde les étincelles les plus récentes pour que l'animation reste fluide.
+    if (this.sparks.length > MAX_SPARKS) this.sparks.splice(0, this.sparks.length - MAX_SPARKS);
     cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(this.tick);
   }
@@ -329,10 +333,13 @@ export function useBoom(words: string[]) {
   return { canvas, boom, shatter, words: shown, reduce };
 }
 
-/** Les mots en étoile, façon onomatopée de BD. */
+/**
+ * Les mots en étoile, façon onomatopée de BD.
+ * Chaque mot apparaît puis s'efface dans sa propre animation : rien ne s'empile quand on clique en rafale.
+ */
 export function BoomWords({ words }: { words: Word[] }) {
   return (
-    <AnimatePresence>
+    <>
       {words.map((w) => {
         const long = w.text.length > 9;
         return (
@@ -344,9 +351,8 @@ export function BoomWords({ words }: { words: Word[] }) {
           >
             <motion.span
               initial={{ scale: 0.2, opacity: 0, rotate: w.tilt - 20 }}
-              animate={{ scale: 1, opacity: 1, rotate: w.tilt }}
-              exit={{ scale: 1.25, opacity: 0, transition: { duration: 0.2 } }}
-              transition={{ type: "spring", stiffness: 500, damping: 14 }}
+              animate={{ scale: [0.2, 1, 1, 1.25], opacity: [0, 1, 1, 0], rotate: w.tilt }}
+              transition={{ duration: 1.2, times: [0, 0.18, 0.83, 1], ease: ["backOut", "linear", "easeIn"] }}
               style={{ background: w.color }}
               className={`burst display grid place-items-center px-9 text-center leading-[0.95] ${long ? "h-36 w-56 text-[1.35rem]" : "h-28 w-40 text-[1.3rem]"}`}
             >
@@ -355,7 +361,7 @@ export function BoomWords({ words }: { words: Word[] }) {
           </span>
         );
       })}
-    </AnimatePresence>
+    </>
   );
 }
 
