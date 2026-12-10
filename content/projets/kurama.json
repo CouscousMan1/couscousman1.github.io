@@ -5,12 +5,13 @@
   "file": "kurama.glb",
   "kind": "Sculpt 3D stylisé",
   "categories": [
-    "sculpt-3d"
+    "sculpt-3d",
+    "figurines"
   ],
   "summary": "Le renard à neuf queues de Kurama, le resto de sushi où je vais boire mon Haruno et manger mon onigiri.",
   "intro": [
     "Kurama, c'est une enseigne de sushi et de matcha à La Valentine, à Marseille. J'y vais très souvent boire mon Haruno et manger mon onigiri, alors j'ai sculpté son renard à neuf queues.",
-    "Un corps fin, des queues en flammes orange et blanches et des marques blanches sur le visage : le modèle est présenté en couleur sous plusieurs angles, puis en terre grise pour lire les volumes."
+    "Un corps fin, des queues en flammes orange et blanches et des marques blanches sur le visage. Le renard est passé du sculpt à l'objet : un premier tirage en filament multicolore pour vérifier les volumes, puis la figurine finale en orange et blanc."
   ],
   "credit": "Kurama, sushi & matcha café à La Valentine (Marseille) : instagram.com/kuramasushi.marseille",
   "software": [
@@ -18,6 +19,7 @@
   ],
   "skills": [
     "Sculpt stylisé",
+    "Impression 3D",
     "Couleur",
     "Rendu"
   ],
@@ -26,7 +28,20 @@
     "alt": "Le renard de Kurama de trois quarts, orange et blanc, ses neuf queues déployées"
   },
   "coverStage": "dark",
-  "steps": [],
+  "steps": [
+    {
+      "title": "Le sculpt",
+      "text": "Le renard sculpté dans Nomad Sculpt : corps fin, oreilles en pointe et neuf queues en flammes, vérifié en terre grise puis en couleur."
+    },
+    {
+      "title": "Le premier tirage",
+      "text": "Une première impression en filament dégradé vert, rouge et jaune pour tester l'équilibre, les queues et les détails à taille réelle."
+    },
+    {
+      "title": "La figurine finale",
+      "text": "Nouveau tirage en orange, avec les marques blanches du visage et des queues et la truffe noire : le renard de l'enseigne, prêt à poser."
+    }
+  ],
   "sections": [
     {
       "title": "Le tour complet",
@@ -70,6 +85,50 @@
         {
           "image": "/uploads/kurama-clay-profil.jpg",
           "alt": "Le sculpt de Kurama sans couleur, de profil"
+        }
+      ]
+    },
+    {
+      "title": "Premier tirage",
+      "text": "Le test d'impression en filament multicolore : il valide la posture, la tenue des queues et la lecture des volumes sous tous les angles.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/kurama-test-trois-quarts.jpg",
+          "alt": "Premier tirage du renard de Kurama en filament dégradé vert, rouge et jaune, de trois quarts"
+        },
+        {
+          "image": "/uploads/kurama-test-face.jpg",
+          "alt": "Premier tirage multicolore de face, les queues dressées derrière la tête"
+        },
+        {
+          "image": "/uploads/kurama-test-profil.jpg",
+          "alt": "Premier tirage multicolore de profil, queues en éventail"
+        },
+        {
+          "image": "/uploads/kurama-test-dos.jpg",
+          "alt": "Premier tirage multicolore de dos, les neuf queues en corolle"
+        }
+      ]
+    },
+    {
+      "title": "La figurine finale",
+      "text": "La version définitive aux couleurs de Kurama : orange, marques blanches et truffe noire.",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/kurama-figurine-profil.jpg",
+          "alt": "Figurine finale du renard de Kurama, orange et blanche, de profil"
+        },
+        {
+          "image": "/uploads/kurama-figurine-face.jpg",
+          "alt": "Figurine finale de face, marques blanches au-dessus des yeux et truffe noire"
+        },
+        {
+          "image": "/uploads/kurama-figurine-trois-quarts.jpg",
+          "alt": "Figurine finale de trois quarts, les queues blanches et orange déployées"
         }
       ]
     }

@@ -8,6 +8,7 @@
     "character-design",
     "bd-storyboard",
     "sculpt-3d",
+    "figurines",
     "branding"
   ],
   "summary": "Mon personnage le plus abouti : un akita à moitié robot, décliné en BD, en figurine 3D et en marque de vêtements.",
@@ -24,6 +25,7 @@
     "Création d'univers",
     "Narration BD",
     "Sculpt 3D",
+    "Impression 3D",
     "Identité visuelle"
   ],
   "cover": {
@@ -42,7 +44,7 @@
     },
     {
       "title": "Le volume",
-      "text": "Ati sculpté en figurine debout, bras croisés, et des études de masque en deux palettes."
+      "text": "Ati sculpté en figurine debout, bras croisés, des études de masque en deux palettes, puis la figurine imprimée en grand, en plusieurs pièces assemblées."
     },
     {
       "title": "La marque",
@@ -79,6 +81,22 @@
         {
           "image": "/works/ati/figure-side.webp",
           "alt": "Sculpt 3D d'Ati debout, vue de profil"
+        }
+      ]
+    },
+    {
+      "title": "Figurine imprimée",
+      "text": "Le sculpt sort de l'écran : imprimé en grand format en plusieurs pièces, assemblé, et les jointures rebouchées au mastic avant le ponçage et la peinture.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/ati-impression-face.jpg",
+          "alt": "Figurine imprimée d'Ati en grand, bras croisés, filament multicolore, jointures rebouchées au mastic blanc"
+        },
+        {
+          "image": "/uploads/ati-impression-trois-quarts.jpg",
+          "alt": "Figurine imprimée d'Ati de trois quarts, queue enroulée, avant peinture"
         }
       ]
     },
