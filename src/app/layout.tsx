@@ -47,10 +47,30 @@ export const viewport: Viewport = {
   themeColor: "#ffe01b",
 };
 
+// Politique de sécurité (CSP) : le site ne charge rien d'extérieur, sauf la vidéo YouTube et le formulaire de contact.
+// shortcut: 'unsafe-inline' reste nécessaire aux scripts que Next.js écrit dans la page (export statique, pas d'en-têtes HTTP sur GitHub Pages).
+const formOrigin = site.formEndpoint ? new URL(site.formEndpoint).origin : "";
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "media-src 'self' blob:",
+  `connect-src 'self' ${formOrigin}`.trim(),
+  "frame-src https://www.youtube-nocookie.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  `form-action 'self' ${formOrigin}`.trim(),
+].join("; ");
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${luckiest.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
+        <meta httpEquiv="Content-Security-Policy" content={csp} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         {/* Ambiance choisie dans le menu (clair / foncé), appliquée avant l'affichage pour éviter un flash */}
         <InlineScript
           html={`try{var t=localStorage.getItem("ambiance");if(t==="clair"||t==="fonce"||t==="disco")document.documentElement.dataset.theme=t}catch(e){}`}

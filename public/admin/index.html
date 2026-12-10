@@ -4,10 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Cette page garde le jeton GitHub : elle ne peut parler qu'à GitHub et au CDN de Sveltia (réglages : sveltiacms.app/docs/security). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; manifest-src blob:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
     <title>CouscousComics · Administration du portfolio</title>
   </head>
   <body>
     <!-- Sveltia CMS : modifie les fichiers du dossier content/ sur GitHub. Réglages : config.yml (à côté). -->
-    <script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+    <!-- Version figée + empreinte (integrity) : un fichier modifié sur le CDN est refusé. Mise à jour : docs/MISE-EN-LIGNE.md -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js"
+      integrity="sha384-CzSeObiJmvIW9AKOW7Vp1Sobnd2LQiGi4rm6clXrYXPz/wbeKyca5T+Z53aJgYVZ"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

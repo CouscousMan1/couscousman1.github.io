@@ -98,3 +98,15 @@ dans le dossier, sans clé. Envoie-les ensuite avec GitHub Desktop (Commit puis 
 
 Le site, la musique et la direction artistique (CouscousComics, pop art) restent dans `src/` : les changer
 demande de toucher au code.
+
+## Sécurité
+
+- **Jeton de /admin** : un jeton *fine-grained* limité au seul dépôt `couscousman1.github.io`, permission
+  *Contents : Read and write* uniquement, avec une date d'expiration. Si un jeton fuit : GitHub → Settings →
+  Developer settings → Personal access tokens → le supprimer, puis en créer un autre.
+- **Version de Sveltia CMS figée** dans `public/admin/index.html` avec son empreinte (`integrity`) : si le fichier
+  du CDN change, le navigateur refuse de le lancer. Pour mettre à jour (quelques fois par an) :
+  1. choisir la version sur https://github.com/sveltia/sveltia-cms/releases (ex. `5.8.0`) ;
+  2. calculer l'empreinte : `curl -sL https://unpkg.com/@sveltia/cms@5.8.0/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A` ;
+  3. remplacer le numéro de version et `sha384-…` dans `public/admin/index.html`.
+- **Branche `main`** : la suppression et la réécriture d'historique (force push) sont bloquées par une règle du dépôt.
