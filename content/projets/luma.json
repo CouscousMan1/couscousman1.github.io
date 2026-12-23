@@ -1,0 +1,79 @@
+{
+  "title": "Luma",
+  "slug": "luma",
+  "order": 75,
+  "file": "luma.glb",
+  "kind": "Figurine, sculpt et peinture",
+  "categories": [
+    "sculpt-3d",
+    "figurines"
+  ],
+  "summary": "Un petit visiteur à grosse tête, en équilibre sur ses roches, imprimé puis peint en blanc et or.",
+  "intro": [
+    "Une grosse tête lisse, des membres fins, les bras grands ouverts et les doigts en V : toute la pose repose sur l'équilibre.",
+    "Du sculpt gris à la figurine terminée, le personnage passe au blanc satiné, avec une bande dorée sur les yeux et un socle cerclé d'or."
+  ],
+  "software": [],
+  "skills": [
+    "Sculpt stylisé",
+    "Impression 3D",
+    "Peinture",
+    "Finition métallisée"
+  ],
+  "cover": {
+    "image": "/uploads/luma-visiere.webp",
+    "alt": "Luma, figurine blanche au visage barré d'or, bras ouverts, sur un socle blanc et or"
+  },
+  "coverStage": "paper",
+  "steps": [
+    {
+      "title": "Le sculpt",
+      "text": "Le personnage en gris, vérifié sous quatre angles avant l'impression."
+    },
+    {
+      "title": "L'atelier",
+      "text": "La figurine imprimée passe au blanc, la bande dorée est posée sur les yeux. Le socle est encore blanc."
+    },
+    {
+      "title": "La finition",
+      "text": "Le bas du socle passe en doré pour répondre au visage."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Du sculpt à l'atelier",
+      "text": "Le sculpt gris, puis la figurine imprimée : la bande dorée est en place, le socle attend encore sa couleur.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/luma-sculpt.webp",
+          "alt": "Le sculpt gris de Luma en quatre vues : face, profils et dos"
+        },
+        {
+          "image": "/uploads/luma-atelier.webp",
+          "alt": "Luma en cours de peinture dans l'atelier : corps et socle blancs, bande dorée sur les yeux"
+        }
+      ]
+    },
+    {
+      "title": "La figurine terminée",
+      "layout": "trio",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/luma-socle-dore.webp",
+          "alt": "Luma terminé de face, socle blanc cerclé d'or"
+        },
+        {
+          "image": "/uploads/luma-visiere.webp",
+          "alt": "Luma terminé de trois quarts, visage doré"
+        },
+        {
+          "image": "/uploads/luma-profil.webp",
+          "alt": "Luma terminé de profil, en équilibre sur ses roches"
+        }
+      ]
+    }
+  ]
+}

@@ -42,8 +42,8 @@
       "text": "Chaque pièce imprimée en grand format, en filament dégradé."
     },
     {
-      "title": "Assemblage",
-      "text": "Corps, tête, bras et chapeau réunis en une figurine géante."
+      "title": "Assemblage et peinture",
+      "text": "Corps, tête, bras et chapeau réunis en une figurine géante. En cours : apprêt gris et chapeau doré."
     }
   ],
   "sections": [
@@ -98,6 +98,11 @@
         {
           "image": "/works/tony-chopper/assembly-3.webp",
           "alt": "Chopper assemblé debout, bras levé"
+        },
+        {
+          "image": "/uploads/chopper-appret.webp",
+          "alt": "Chopper grand format en apprêt gris, sans son chapeau, à côté du chapeau à croix peint en doré",
+          "caption": "En cours : apprêt gris, chapeau doré."
         }
       ]
     }

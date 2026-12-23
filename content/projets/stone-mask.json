@@ -3,9 +3,10 @@
   "slug": "stone-mask",
   "order": 110,
   "file": "masque_de_pierre.png",
-  "kind": "Fan art, sculpt et rendu",
+  "kind": "Fan art, sculpt, rendu et impression",
   "categories": [
-    "sculpt-3d"
+    "sculpt-3d",
+    "figurines"
   ],
   "summary": "Un masque fissuré, intégré dans un décor naturel pour le faire exister comme un vrai objet.",
   "intro": [
@@ -16,14 +17,28 @@
   "skills": [
     "Sculpt de surfaces",
     "Matière",
-    "Intégration et rendu"
+    "Intégration et rendu",
+    "Impression 3D"
   ],
   "cover": {
     "image": "/works/stone-mask/hero.webp",
     "alt": "Masque de pierre fissuré posé dans un sous-bois"
   },
   "coverStage": "dark",
-  "steps": [],
+  "steps": [
+    {
+      "title": "Le sculpt",
+      "text": "Le visage, les fissures et le grain de la pierre."
+    },
+    {
+      "title": "Le rendu",
+      "text": "Le masque intégré dans un sous-bois, comme un objet ancien."
+    },
+    {
+      "title": "L'impression",
+      "text": "Deux exemplaires imprimés en gris pierre."
+    }
+  ],
   "sections": [
     {
       "title": "Intégration",
@@ -37,6 +52,18 @@
         {
           "image": "/works/stone-mask/duo.webp",
           "alt": "Deux vues du masque côte à côte en décor naturel"
+        }
+      ]
+    },
+    {
+      "title": "Du rendu à l'objet",
+      "text": "Le masque imprimé en gris pierre, en deux exemplaires : les fissures et les reliefs du sculpt se lisent sur l'objet réel.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/masque-tirages.webp",
+          "alt": "Deux masques de pierre imprimés en 3D, gris et fissurés, posés sur un sol carrelé"
         }
       ]
     }

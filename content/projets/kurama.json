@@ -40,6 +40,10 @@
     {
       "title": "La figurine finale",
       "text": "Nouveau tirage en orange, avec les marques blanches du visage et des queues et la truffe noire : le renard de l'enseigne, prêt à poser."
+    },
+    {
+      "title": "Au comptoir",
+      "text": "La figurine a rejoint le comptoir du restaurant, au milieu des décorations de Noël."
     }
   ],
   "sections": [
@@ -129,6 +133,22 @@
         {
           "image": "/uploads/kurama-figurine-trois-quarts.jpg",
           "alt": "Figurine finale de trois quarts, les queues blanches et orange déployées"
+        }
+      ]
+    },
+    {
+      "title": "En place chez Kurama",
+      "text": "Le renard posé à côté de la caisse, sur le stand décoré pour les fêtes.",
+      "layout": "pair",
+      "stage": "paper",
+      "shots": [
+        {
+          "image": "/uploads/kurama-comptoir.webp",
+          "alt": "La figurine orange du renard sur le comptoir du restaurant, entre un paquet cadeau et des bouteilles coiffées de bonnets de Noël"
+        },
+        {
+          "image": "/uploads/kurama-stand.webp",
+          "alt": "Le stand Kurama Japanese Food décoré pour Noël, le renard orange posé sur le comptoir"
         }
       ]
     }
